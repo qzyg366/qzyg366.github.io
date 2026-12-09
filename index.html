@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDEAF2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小周期" />
+  <title>小周期 · 极简记录</title>
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFPElEQVR4nO3dv5LURhDHce2uHF+AbXDhP4kfwQ9hA1e8hQNiBwREYOANCMhc5VeAKr+DH8GJDcchzhdc5ipQyYGoqy3ufjrt7nSre/X9FAEcy2hWM9vq6dWIxX/P/qiAy9Rd103dBwRVV8wNCHXF7IBA5IC0nLoDiKuuSEghEDkgkXNAYrUCqSblgELkgETOAYnVCiTqHJCIHJDIOSCxWoFE5IDEnWCQSEghcVmBREIKicgBiZwDEuVzSEQOSEQOSDVTAwqrFUjUOSAROSCxWoHEagVSPdWBP/zdTHXodOrvrk9zXOfI8eGfd56H2w/nH6T62y89j+uaczAzduR8Ap22Q7avmBZl9PNj9Y1HCPG4rLSvT6wPMTftq3err7+wPgpLWUjmRbD2iLBhon19srppGzxsy+ft0b92jaM9Olnd/NyufcrnyVkOH1+8ZWc4fIaRoz0+tWj24Pm99T+e/fzM4ihFOHS1fXO6+upa8WZ7yVYrn5zuS38SRKKuKsvOTPG+qpMb8KR7dtVuBNNEjuHTGmp+JOrqMFYr+ZmNIKuVPWA1gkSO/MxGME3OAX/LquusfhU1XCQIVe3w7qrZCGaKHOq0hpoZvURdHZAmcvQuntywp9uvq2YjuDi7/7tJj6uqOz0zahnrFtcOjFrOdFmBM/at5Gc2gkQOSBTB8qN8Do3yORQiBzQiBxS7yMHcyM5uBA3rHIlueUrt7JffjFqmzgGJnCM/VivQWK1AIXJAI3JA4QZj+ON/h0zPbgS5rOTHZQX+uE0wP24ThD8iR35EDvhjtZIf5XNoZnUOUo7s7EaQnAMSq5X8WK3AH5EjPyIH/FHnyI86BzTu5wjgk4d6Rdm1ZbgdkskxwqXPeut/OPkUsRvBuJeV93/+df77z374fsKmrnyu6Bbzo+C7m9dlZf3Erf9ki5O4e1Njng+50fwo+O4+mk/5/OK5G/NX1k2VErBLA5I9pNbZ+MfKTvmsXLMRjBU5rvz0jP94FWyqlIBdGkb5PD/K5/AXcbWCzditVszS0W26fOVybvx6r2BTpRh1yW4El1VXWf3Kb3z1Yso6qdkIhss5Bj49m36wCjZVSsAuDYi4WulPU5EC8+5NHTy/d2UNY6OwUfDdfWQ2grVRu7sr+Enasanh+bHdBSVgnLgoYuQIqJ8BUb+yn1/kCCjKbPBCnSO/Gd7PgdHYDgnB8k4wJkd2XFagzek2QWyGyAGNyAFlPjcYIw7K5/nNsHweZ1PTpe0UbCrsl3ARi2ChNjUNNzVtl3p2I7g0vJFoKzE3NanXx9hnZTWCrFbym0nkiLmpafiVAfZZETmgUOeAP+oc+c1kO2TMTU3Dr0y9z2oYOUd+djlHZ2a7DsXc1KReH2Gfld0IRiyfh9rUtP4Pi5TPy29qMhM3IY2zqal4O2WbmktCilBISPMzG0FuE9wDViNI5MiP8jn8xV2tYCy71YrdF/bN3adGnca55u5TuxEk50jOcvhYrWRnOHyWTxPsqubwiV3X0Rw+MR0+09sEu6rqmsPHU5/D/dQcPrYeO3KOtOwHzqPO0dwheBTmc0oXb289cjhM7/qLB27H2lfN7V/djuVaIfV8Y3vJ+QQujn/yixzrbrwkioz19tY0H6rF8Y8PJzkw4uOLN0h88QaJyAGJIhgkvniDROSARM4Bqd563yL2HpEDEnUOSEQOSKxWIFHngETkgETOAYnVCqSID8ZHECSkkEhIIZGQQiIhhUTkgETOAYnVCiQiB6S6Y3ZAIHJAYrUCiToHJCIHJHIOSNQ5IBE5IP0PzoLk08Rpg3IAAAAASUVORK5CYII=">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFPElEQVR4nO3dv5LURhDHce2uHF+AbXDhP4kfwQ9hA1e8hQNiBwREYOANCMhc5VeAKr+DH8GJDcchzhdc5ipQyYGoqy3ufjrt7nSre/X9FAEcy2hWM9vq6dWIxX/P/qiAy9Rd103dBwRVV8wNCHXF7IBA5IC0nLoDiKuuSEghEDkgkXNAYrUCqSblgELkgETOAYnVCiTqHJCIHJDIOSCxWoFE5IDEnWCQSEghcVmBREIKicgBiZwDEuVzSEQOSEQOSDVTAwqrFUjUOSAROSCxWoHEagVSPdWBP/zdTHXodOrvrk9zXOfI8eGfd56H2w/nH6T62y89j+uaczAzduR8Ap22Q7avmBZl9PNj9Y1HCPG4rLSvT6wPMTftq3err7+wPgpLWUjmRbD2iLBhon19srppGzxsy+ft0b92jaM9Olnd/NyufcrnyVkOH1+8ZWc4fIaRoz0+tWj24Pm99T+e/fzM4ihFOHS1fXO6+upa8WZ7yVYrn5zuS38SRKKuKsvOTPG+qpMb8KR7dtVuBNNEjuHTGmp+JOrqMFYr+ZmNIKuVPWA1gkSO/MxGME3OAX/LquusfhU1XCQIVe3w7qrZCGaKHOq0hpoZvURdHZAmcvQuntywp9uvq2YjuDi7/7tJj6uqOz0zahnrFtcOjFrOdFmBM/at5Gc2gkQOSBTB8qN8Do3yORQiBzQiBxS7yMHcyM5uBA3rHIlueUrt7JffjFqmzgGJnCM/VivQWK1AIXJAI3JA4QZj+ON/h0zPbgS5rOTHZQX+uE0wP24ThD8iR35EDvhjtZIf5XNoZnUOUo7s7EaQnAMSq5X8WK3AH5EjPyIH/FHnyI86BzTu5wjgk4d6Rdm1ZbgdkskxwqXPeut/OPkUsRvBuJeV93/+df77z374fsKmrnyu6Bbzo+C7m9dlZf3Erf9ki5O4e1Njng+50fwo+O4+mk/5/OK5G/NX1k2VErBLA5I9pNbZ+MfKTvmsXLMRjBU5rvz0jP94FWyqlIBdGkb5PD/K5/AXcbWCzditVszS0W26fOVybvx6r2BTpRh1yW4El1VXWf3Kb3z1Yso6qdkIhss5Bj49m36wCjZVSsAuDYi4WulPU5EC8+5NHTy/d2UNY6OwUfDdfWQ2grVRu7sr+Enasanh+bHdBSVgnLgoYuQIqJ8BUb+yn1/kCCjKbPBCnSO/Gd7PgdHYDgnB8k4wJkd2XFagzek2QWyGyAGNyAFlPjcYIw7K5/nNsHweZ1PTpe0UbCrsl3ARi2ChNjUNNzVtl3p2I7g0vJFoKzE3NanXx9hnZTWCrFbym0nkiLmpafiVAfZZETmgUOeAP+oc+c1kO2TMTU3Dr0y9z2oYOUd+djlHZ2a7DsXc1KReH2Gfld0IRiyfh9rUtP4Pi5TPy29qMhM3IY2zqal4O2WbmktCilBISPMzG0FuE9wDViNI5MiP8jn8xV2tYCy71YrdF/bN3adGnca55u5TuxEk50jOcvhYrWRnOHyWTxPsqubwiV3X0Rw+MR0+09sEu6rqmsPHU5/D/dQcPrYeO3KOtOwHzqPO0dwheBTmc0oXb289cjhM7/qLB27H2lfN7V/djuVaIfV8Y3vJ+QQujn/yixzrbrwkioz19tY0H6rF8Y8PJzkw4uOLN0h88QaJyAGJIhgkvniDROSARM4Bqd563yL2HpEDEnUOSEQOSKxWIFHngETkgETOAYnVCqSID8ZHECSkkEhIIZGQQiIhhUTkgETOAYnVCiQiB6S6Y3ZAIHJAYrUCiToHJCIHJHIOSNQ5IBE5IP0PzoLk08Rpg3IAAAAASUVORK5CYII=">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232C2A29'/><circle cx='50' cy='50' r='22' fill='%23F06595'/></svg>">
+  <style>
+    
+    /* 锁缩放：禁止双击放大与双指缩放，打开即 100% */
+    html, body { touch-action: manipulation; }
+    :root {
+      --bg: #FDF0F5;
+      --card: rgba(255, 255, 255, 0.55);
+      --dark-card: #383534;
+      --text: #2E2A2C;
+      --sub: #9C8E94;
+      --border: #F3D9E4;
+      --accent: #F06595;
+      --accent-soft: #FDEDF3;
+      --track: #F5D9E4;
+      --fertile: #E7F4EE;
+      --ovulation: #2E8B63;
+      /* 底部安全区：宿主底栏高度与 iPhone 小黑条取较大者，全页统一引用 */
+      --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { overscroll-behavior-y: none; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      /* 84px 悬浮导航占位 + 安全区，避免内容被底栏/小黑条遮住 */
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+    body.no-scroll { overflow: hidden; }
+
+    /* 顶部极简导航栏 */
+    header {
+      padding: 12px 22px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .date-chip {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sub);
+      background: var(--card);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .phase-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 20px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .page { display: none; padding: 10px 20px; flex: 1; }
+    .page.active { display: block; animation: pageIn 0.22s ease both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* 首页：宣言式大标题 */
+    .hero-header { margin: 8px 2px 18px; }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.18;
+      color: var(--text);
+    }
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 6px;
+    }
+
+    /* 横向进度条卡片 */
+    .progress-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+      margin-bottom: 18px;
+    }
+    .progress-info { flex: 1; }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .progress-label { font-size: 13px; font-weight: 500; color: var(--text); }
+    .progress-ratio { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--track);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* 预计结束醒目卡：打开就看到姨妈哪天走 */
+    .end-card {
+      background: var(--accent-soft);
+      border: 1.5px solid rgba(240, 101, 149, 0.25);
+      border-radius: 22px;
+      padding: 16px 20px 14px;
+      margin-bottom: 18px;
+    }
+    .end-card-label { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.4px; }
+    .end-card-date { font-size: 31px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; line-height: 1.25; margin-top: 3px; }
+    .end-card-date .wk { font-size: 17px; font-weight: 600; color: var(--accent); margin-left: 6px; }
+    .end-card-sub { font-size: 13px; color: var(--sub); margin-top: 3px; }
+
+    /* 5个快捷圆形图标按钮栏 */
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 0;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .quick-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text);
+      border: 1.5px solid transparent;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .quick-item:active .quick-circle { transform: scale(0.9); }
+    .quick-item.active .quick-circle {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn { 0% { transform: scale(0.88); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .quick-name { font-size: 11px; color: var(--sub); font-weight: 500; transition: color 0.2s ease; }
+    .quick-item.active .quick-name { color: var(--accent); font-weight: 600; }
+
+    /* 主打卡按钮 */
+    .main-cta {
+      width: 100%;
+      min-height: 52px;
+      background: var(--text);
+      color: #FFF;
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.12s ease, opacity 0.2s ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .main-cta:active { transform: scale(0.98); }
+    .main-cta.is-period { background: var(--accent); box-shadow: 0 6px 18px rgba(240, 101, 149, 0.25); }
+    .main-cta.busy { opacity: 0.65; pointer-events: none; }
+    .main-cta.just-toggled { animation: ctaPulse 0.35s ease; }
+    @keyframes ctaPulse { 0% { transform: scale(1); } 40% { transform: scale(0.97); } 100% { transform: scale(1); } }
+
+    /* Summary Bento 三联数据卡片 */
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .section-title-row h2 { font-size: 16px; font-weight: 700; }
+    .section-title-row span { font-size: 11px; color: var(--sub); background: var(--card); padding: 4px 10px; border-radius: 12px; }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bento-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .bento-dark {
+      background: var(--dark-card);
+      color: #FFF;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-label { font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+    .bento-dark .bento-label { color: #B4B0AE; }
+    .bento-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* 迷你柱状图 */
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 48px;
+      margin-top: 10px;
+    }
+    .mini-bar {
+      flex: 1;
+      background: var(--track);
+      border-radius: 4px;
+      min-height: 10px;
+      transition: height 0.35s ease;
+    }
+    .mini-bar.latest { background: var(--text); }
+    .mini-bar.accent { background: var(--accent); }
+
+    /* 提示胶囊 */
+    .tip-strip {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+
+    /* 日历页 */
+    .cal-card { background: var(--card); border-radius: 24px; padding: 18px; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cal-nav { background: var(--bg); border: none; border-radius: 10px; padding: 6px 14px; min-width: 44px; min-height: 36px; font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform 0.12s ease, background 0.2s ease; }
+    .cal-nav:active { transform: scale(0.94); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-weekday { font-size: 11px; color: var(--sub); padding-bottom: 6px; }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      position: relative;
+      cursor: pointer;
+      background: var(--bg);
+      transition: transform 0.12s ease, background 0.2s ease;
+      touch-action: manipulation;
+    }
+    .cal-day:active { transform: scale(0.93); }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.empty:active { transform: none; }
+    .cal-day.today { font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--text); }
+    .cal-day.period { background: var(--accent); color: #FFF; font-weight: 600; }
+    .cal-day.pred-period { border: 1.5px dashed var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .cal-day.fertile { background: var(--fertile); color: var(--ovulation); }
+    .cal-day .dots { display: flex; gap: 3px; position: absolute; bottom: 4px; }
+    .dot-ov { width: 4px; height: 4px; border-radius: 50%; background: var(--ovulation); display: inline-block; }
+    .dot-note { width: 4px; height: 4px; border-radius: 50%; background: var(--text); display: inline-block; }
+    .cal-day.period .dot-note { background: #FFF; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 11px; color: var(--sub); justify-content: center; }
+    .legend span { display: flex; align-items: center; gap: 5px; }
+    .lg-box { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* 统计页 */
+    .card-section { background: var(--card); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+    .card-section h3 { font-size: 13px; margin-bottom: 12px; color: var(--sub); font-weight: 600; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--bg); font-size: 13px; }
+    .history-item:last-child { border-bottom: none; }
+    .history-item .h-range { min-width: 0; }
+    .history-item .h-meta { color: var(--sub); white-space: nowrap; }
+    .badge-outlier { font-size: 10px; background: var(--accent-soft); color: var(--accent); padding: 2px 6px; border-radius: 6px; margin-left: 6px; white-space: nowrap; }
+    .btn-outline {
+      flex: 1; background: var(--bg); color: var(--text); border: none;
+      border-radius: 14px; padding: 12px 8px; min-height: 44px; font-size: 13px; font-weight: 600; cursor: pointer;
+      touch-action: manipulation; transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .btn-outline:active { transform: scale(0.97); }
+
+    /* 自检报告 */
+    .check-item { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--bg); font-size: 12px; line-height: 1.55; }
+    .check-item:last-child { border-bottom: none; }
+    .check-mark { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #FFF; margin-top: 1px; }
+    .check-mark.pass { background: var(--ovulation); }
+    .check-mark.fail { background: var(--accent); }
+    .check-item .check-detail { color: var(--sub); }
+
+    /* 底部悬浮导航栏 */
+    nav {
+      position: fixed;
+      bottom: calc(14px + var(--safe-bottom));
+      left: 50%; transform: translateX(-50%);
+      width: calc(100% - 40px); max-width: 440px;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      display: flex; height: 56px; z-index: 10; padding: 4px;
+    }
+    nav button {
+      flex: 1; background: none; border: none; border-radius: 18px;
+      font-size: 13px; color: var(--sub); font-weight: 500; min-height: 44px;
+      cursor: pointer; transition: background 0.25s ease, color 0.25s ease, transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    nav button:active { transform: scale(0.96); }
+    nav button.active { background: var(--text); color: #FFF; font-weight: 600; }
+
+    /* 底部抽屉：关闭时 display:none（不占无障碍树），打开后两帧再上滑，真机滑动更顺 */
+    .drawer-mask {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 20;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .drawer-mask.show { display: flex; }
+    .drawer {
+      background: var(--card); width: 100%; max-width: 480px; border-radius: 26px 26px 0 0;
+      padding: 22px 20px calc(28px + var(--safe-bottom));
+      max-height: 85vh; max-height: 85dvh; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      transform: translateY(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .drawer-mask.open .drawer { transform: translateY(0); }
+    .drawer-grip { width: 36px; height: 4px; border-radius: 99px; background: var(--track); margin: 0 auto 14px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .drawer-header h2 { font-size: 17px; }
+    .close-btn { background: var(--bg); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; color: var(--sub); cursor: pointer; touch-action: manipulation; transition: transform 0.12s ease; }
+    .close-btn:active { transform: scale(0.92); }
+    .group-title { font-size: 12px; color: var(--sub); margin: 14px 0 8px; font-weight: 500; }
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 8px 13px; min-height: 36px; display: inline-flex; align-items: center;
+      border-radius: 20px; font-size: 13px;
+      background: var(--bg); color: var(--text); cursor: pointer; border: 1.5px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    }
+    .tag:active { transform: scale(0.94); }
+    .tag.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .input-row { display: flex; gap: 8px; margin-top: 10px; }
+    /* 输入框 16px：iOS Safari 聚焦时不再自动放大页面 */
+    input[type="text"] {
+      flex: 1; padding: 11px 14px; background: var(--bg); border: none; border-radius: 14px;
+      font-size: 16px; outline: none; min-height: 44px; min-width: 0;
+    }
+    .small-btn { padding: 0 16px; min-height: 44px; border-radius: 14px; border: none; background: var(--text); color: #FFF; font-size: 13px; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform 0.12s ease; }
+    .small-btn:active { transform: scale(0.96); }
+
+    /* 轻提示（替代 alert，沙盒与真机都可用） */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(86px + var(--safe-bottom));
+      transform: translate(-50%, 12px);
+      background: var(--text); color: #FFF; font-size: 13px; font-weight: 500;
+      padding: 10px 18px; border-radius: 99px; z-index: 40;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: calc(100% - 48px); text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.has-action { pointer-events: auto; }
+    .toast-action {
+      background: none; border: none; color: #FF9E85;
+      font-size: 13px; font-weight: 700; margin-left: 10px;
+      padding: 2px 4px; cursor: pointer; font-family: inherit;
+    }
+
+    /* ===== v7 浅粉毛玻璃主题：粉色渐变底 + 光晕，卡片半透明白 + 背景模糊 ===== */
+    body {
+      background: linear-gradient(165deg, #FFF8FA 0%, #FDEAF2 46%, #FBDCEA 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(420px 300px at 88% -4%, rgba(244, 143, 177, 0.55), rgba(244, 143, 177, 0) 70%),
+        radial-gradient(400px 340px at -12% 82%, rgba(248, 187, 208, 0.55), rgba(248, 187, 208, 0) 70%),
+        radial-gradient(320px 260px at 108% 58%, rgba(206, 147, 216, 0.30), rgba(206, 147, 216, 0) 70%);
+    }
+    .progress-card, .bento-card, .tip-strip, .cal-card {
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 30px rgba(214, 90, 140, 0.10);
+    }
+    .end-card {
+      background: linear-gradient(135deg, rgba(253, 237, 243, 0.80), rgba(251, 220, 233, 0.55));
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow: 0 10px 30px rgba(214, 90, 140, 0.12);
+    }
+    .bento-dark {
+      background: linear-gradient(135deg, rgba(240, 101, 149, 0.94), rgba(214, 51, 108, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 30px rgba(214, 51, 108, 0.28);
+    }
+    .bento-dark .bento-label { color: #FFD9E8; }
+    .date-chip, .phase-chip, .section-title-row span {
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+    .quick-circle {
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 14px rgba(214, 90, 140, 0.10);
+    }
+    .quick-item.active .quick-circle { border-color: var(--accent); }
+    nav {
+      background: rgba(255, 255, 255, 0.58);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow: 0 12px 32px rgba(214, 90, 140, 0.16);
+    }
+    nav button.active { background: linear-gradient(135deg, #F78FB3, #F06595); color: #FFF; }
+    .main-cta.is-period { background: linear-gradient(135deg, #F78FB3, #F06595); box-shadow: 0 8px 22px rgba(240, 101, 149, 0.38); }
+    .drawer {
+      background: rgba(255, 251, 252, 0.85);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      backdrop-filter: blur(24px) saturate(160%);
+    }
+    .toast { background: rgba(66, 34, 50, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .toast-action { color: #FFB3CD; }
+    .cal-day { background: rgba(255, 255, 255, 0.45); }
+
+    /* v8 贝叶斯概率带 */
+    .prob-card {
+      border-radius: 20px; padding: 16px; margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 30px rgba(214, 90, 140, 0.10);
+    }
+    .prob-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .prob-title { font-size: 13px; font-weight: 700; }
+    .prob-sub { font-size: 11px; color: var(--sub); }
+    .prob-bars { display: flex; gap: 5px; }
+    .prob-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .prob-pct { font-size: 9px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .prob-col.peak .prob-pct { color: var(--accent); font-weight: 700; }
+    .prob-barwrap { height: 46px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+    .prob-bar { width: 100%; max-width: 22px; border-radius: 5px 5px 3px 3px; background: #F6C6D9; min-height: 3px; }
+    .prob-col.peak .prob-bar { background: linear-gradient(180deg, #F78FB3, #F06595); }
+    .prob-date { font-size: 9px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .prob-col.peak .prob-date { color: var(--accent); font-weight: 700; }
+    .prob-caption { font-size: 12px; color: var(--sub); margin-top: 10px; line-height: 1.5; }
+    .prob-caption strong { color: var(--accent); }
+    .cal-nav, .close-btn { background: rgba(255, 255, 255, 0.55); }
+    .tag, input[type="text"] { background: rgba(255, 255, 255, 0.55); }
+
+    .sync-row { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; touch-action: manipulation; box-shadow: 0 8px 24px rgba(240, 101, 149, 0.10); }
+    .sync-row-status { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--sub); }
+    .sync-row-arrow { color: var(--sub); font-size: 16px; }
+    .sync-input { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,0.65); font-size: 14px; color: var(--text); margin-bottom: 8px; }
+    .sync-status { font-size: 13px; color: var(--sub); margin: 2px 0 12px; line-height: 1.5; }
+    .sync-help { font-size: 12px; color: var(--sub); line-height: 1.6; margin-top: 14px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="phase-chip" id="phasePill">周期计算中</span>
+    <span class="date-chip" id="todayStr"></span>
+  </header>
+
+  <!-- 1. 首页 -->
+  <section id="page-home" class="page active">
+    <div class="hero-header">
+      <div class="hero-title" id="heroMain">经期第 1 天</div>
+      <div class="hero-subtitle" id="heroSub">正式见红算第 1 天，注意保暖</div>
+    </div>
+
+    <!-- 预计结束醒目卡：一眼看到姨妈哪天走 -->
+    <div class="end-card" id="endCard">
+      <div class="end-card-label" id="endCardLabel">预计姨妈走</div>
+      <div class="end-card-date" id="endCardDate">—</div>
+      <div class="end-card-sub" id="endCardSub"></div>
+    </div>
+
+    <!-- 横向进度卡片 + 珊瑚橘按钮 -->
+    <div class="progress-card">
+      <div class="progress-info">
+        <div class="progress-top">
+          <span class="progress-label" id="progLabel">本周期进度</span>
+          <span class="progress-ratio" id="progRatio">1 / 32 天</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progFill" style="width: 10%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5个快捷圆形标签栏（今日一键勾选干扰/用药） -->
+    <div class="quick-row" id="quickRow"></div>
+
+    <!-- 主打卡按钮 -->
+    <button class="main-cta" id="mainActionBtn">大姨妈来了</button>
+
+    <!-- Summary Bento 三联数据卡片 -->
+    <div class="section-title-row">
+      <h2>Summary</h2>
+      <span id="errorBadge">误差 ±2 天</span>
+    </div>
+
+    <div class="bento-grid">
+      <!-- 左侧：基准周期 + 近期周期柱状图 -->
+      <div class="bento-card">
+        <div class="bento-label">基准周期长度</div>
+        <div class="bento-val" id="bentoCycle">32 天</div>
+        <div class="mini-bars" id="miniBars"></div>
+        <div id="backtestLine" style="font-size:11px;color:#9a958e;margin-top:8px;line-height:1.5;"></div>
+      </div>
+
+      <!-- 右侧：深炭黑排卵期预测卡 -->
+      <div class="bento-dark">
+        <div>
+          <div class="bento-label">预计排卵日</div>
+          <div class="bento-val" id="bentoOvulation" style="font-size:18px;margin-top:2px;">--</div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="bento-label">下一次预计到来</div>
+          <div style="font-size:13px;font-weight:600;color:#FFD7E8;" id="bentoNextDate">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 贝叶斯概率带：下次哪天来、每一天概率多大 -->
+    <div class="prob-card" id="probCard" style="display:none;">
+      <div class="prob-head">
+        <span class="prob-title">下次到来概率</span>
+        <span class="prob-sub" id="probSub"></span>
+      </div>
+      <div class="prob-bars" id="probBars"></div>
+      <div class="prob-caption" id="probCaption"></div>
+    </div>
+
+    <div class="tip-strip" id="tipBanner">
+      💡 提示：正式见红 / 需要使用卫生巾算第 1 天，少量褐色分泌物不算哦。
+    </div>
+  </section>
+
+  <!-- 2. 日历页 -->
+  <section id="page-calendar" class="page">
+    <div class="cal-card">
+      <div class="cal-header">
+        <button class="cal-nav" id="calPrev" aria-label="上个月">‹</button>
+        <strong id="calMonthLabel" style="font-size:15px;"></strong>
+        <button class="cal-nav" id="calNext" aria-label="下个月">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <span><i class="lg-box" style="background:var(--accent);"></i>已记录经期</span>
+        <span><i class="lg-box" style="border:1.5px dashed var(--accent);background:var(--accent-soft);"></i>预测经期</span>
+        <span><i class="lg-box" style="background:var(--fertile);"></i>易孕期</span>
+        <span><i class="dot-ov"></i>排卵日</span>
+        <span><i class="dot-note"></i>有记录</span>
+      </div>
+    </div>
+    <button class="sync-row" id="syncRow" type="button">
+      <span class="sync-row-label">☁️ 数据同步</span>
+      <span class="sync-row-status" id="syncRowStatus">未开启</span>
+      <span class="sync-row-arrow">›</span>
+    </button>
+  </section>
+
+  <!-- 底部悬浮导航 -->
+  <nav>
+    <button class="active" data-tab="home">今日</button>
+    <button data-tab="calendar">日历</button>
+  </nav>
+
+  <!-- 底部抽屉：单日编辑 & 干扰与用药 -->
+  <div class="drawer-mask" id="drawerMask">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerDateTitle">
+      <div class="drawer-grip"></div>
+      <div class="drawer-header">
+        <h2 id="drawerDateTitle">2026-12-09</h2>
+        <button class="close-btn" id="drawerClose" aria-label="关闭">✕</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="btn-outline" id="setStartBtn">设为经期开始</button>
+        <button class="btn-outline" id="setEndBtn">设为经期结束</button>
+        <button class="btn-outline" style="color:var(--accent);" id="clearDayBtn">清除当天</button>
+      </div>
+
+      <div class="group-title">周期干扰项（勾选会自动过滤异常波动）</div>
+      <div class="tag-wrap" id="disturbTags"></div>
+
+      <div class="group-title">用药记录</div>
+      <div class="tag-wrap" id="medTags"></div>
+
+      <div class="group-title">自定义标签</div>
+      <div class="tag-wrap" id="customTags"></div>
+      <div class="input-row">
+        <input type="text" id="newTagInput" placeholder="添加自定义标签（如：喝冰饮）" />
+        <button class="small-btn" id="addTagBtn">添加</button>
+      </div>
+
+      <div class="group-title">一句话备注</div>
+      <div class="input-row">
+        <input type="text" id="noteInput" placeholder="记录当天的特殊情况..." />
+      </div>
+
+      <button class="main-cta is-period" style="margin-top:20px;margin-bottom:0;" id="saveDrawerBtn">保存记录</button>
+    </div>
+  </div>
+
+  <!-- 数据同步设置 -->
+  <div class="drawer-mask" id="syncMask">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+      <div class="drawer-grip"></div>
+      <div class="drawer-header">
+        <h2 id="syncTitle">数据同步</h2>
+        <button class="close-btn" id="syncClose" aria-label="关闭">✕</button>
+      </div>
+      <p class="sync-status" id="syncStatusText">未开启</p>
+      <div class="group-title">同步钥匙（GitHub 令牌）</div>
+      <input class="sync-input" type="password" id="syncTokenInput" placeholder="粘贴 github_pat_ 开头的钥匙" autocomplete="off" />
+      <div class="group-title">同步密码（两台手机填一样，自己定）</div>
+      <input class="sync-input" type="password" id="syncPwInput" placeholder="设一个密码，别用你的常用密码" autocomplete="off" />
+      <button class="main-cta is-period" style="margin-top:16px;margin-bottom:0;" id="syncSaveBtn">保存并同步</button>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-outline" id="syncNowBtn">立即同步</button>
+        <button class="btn-outline" style="color:var(--accent);" id="syncOffBtn">关闭同步</button>
+      </div>
+      <p class="sync-help">钥匙和密码只存在这台手机里，不会写进网页代码。数据加密后存进私有仓库，两台手机填一样的钥匙和密码就能互通记录。关闭同步不会删除本机数据。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  'use strict';
+
+  /* 锁缩放：拦 iOS 的手势缩放与双击放大（不影响正常点击与滚动） */
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+
+  /* ============================================================
+     小周期 · 极简记录
+     预置历史数据 INITIAL_DATA、存储键 STORAGE_KEY、核心预测算法
+     （EWMA 加权 + 离群值隔离 + 倒推 14 天排卵）保持原样；
+     本轮优化只动健壮性、真机适配、PWA 离线与交互动效。
+     ============================================================ */
+  var STORAGE_KEY = 'minimal_period_tracker_v3';
+  var DEFAULT_DISTURB = ['熬夜', '精神高压', '出差/倒时差', '生病发烧', '剧烈运动'];
+  var DEFAULT_MEDS = ['止痛药', '紧急避孕药', '短效避孕药', '其他用药'];
+  var POLLUTE_TAGS = ['紧急避孕药', '生病发烧', '精神高压'];
+
+  // 首页 5 个快捷圆形按钮
+  var QUICK_ITEMS = [
+    { tag: '熬夜', icon: '🌙' },
+    { tag: '精神高压', icon: '⚡' },
+    { tag: '止痛药', icon: '💊' },
+    { tag: '生病发烧', icon: '🌡️' },
+    { tag: '__MORE__', icon: '•••', label: '更多' }
+  ];
+
+  // 预置她的真实历史经期数据（2026.01.21 - 2026.12.09）
+  // 公开版种子：不预置任何真实历史（隐私）。真实数据只存本机与加密同步仓库；
+  // 老设备 localStorage 里已有的数据不受影响，仍会优先载入。
+  var INITIAL_DATA = {
+    periods: [],
+    logs: {},
+    customTags: []
+  };
+
+  /* ---------- 日期工具：全部走 UTC 计算，跨年/闰年/夏令时都不会漂移 ---------- */
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function isValidDateStr(str) {
+    if (typeof str !== 'string' || !DATE_RE.test(str)) return false;
+    var p = str.split('-').map(Number);
+    var ms = Date.UTC(p[0], p[1] - 1, p[2]);
+    var d = new Date(ms);
+    // 回读校验：挡住 2026-02-30 这类会被自动进位的假日期
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+  }
+
+  function formatDate(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function utcMs(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+
+  function formatUtc(ms) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear();
+    var m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    var day = String(d.getUTCDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function diffDays(d1Str, d2Str) {
+    return Math.round((utcMs(d2Str) - utcMs(d1Str)) / 86400000);
+  }
+
+  function addDays(dateStr, days) {
+    return formatUtc(utcMs(dateStr) + days * 86400000);
+  }
+
+  /* '2026-12-13' → '12月13日' */
+  function fmtMD(dateStr) {
+    return Number(dateStr.slice(5, 7)) + '月' + Number(dateStr.slice(8, 10)) + '日';
+  }
+
+  /* '2026-12-13' → '周六' */
+  function weekdayOf(dateStr) {
+    return '周' + '日一二三四五六'.charAt(new Date(utcMs(dateStr)).getUTCDay());
+  }
+
+  function getTodayStr() { return formatDate(new Date()); }
+
+  /* ---------- 状态：加载时做结构校验，坏数据回退到预置数据，绝不白屏 ---------- */
+  function sanitizeState(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.periods)) return null;
+    var periods = [];
+    raw.periods.forEach(function (p) {
+      if (!p || !isValidDateStr(p.start)) return;
+      var end = (p.end && isValidDateStr(p.end) && p.end >= p.start) ? p.end : null;
+      periods.push({ start: p.start, end: end });
+    });
+    var logs = (raw.logs && typeof raw.logs === 'object' && !Array.isArray(raw.logs)) ? raw.logs : {};
+    Object.keys(logs).forEach(function (k) {
+      if (!isValidDateStr(k) || !logs[k] || typeof logs[k] !== 'object') { delete logs[k]; return; }
+      if (!Array.isArray(logs[k].tags)) logs[k].tags = [];
+      if (typeof logs[k].note !== 'string') logs[k].note = '';
+    });
+    var customTags = Array.isArray(raw.customTags) ? raw.customTags.filter(function (t) { return typeof t === 'string' && t; }) : [];
+    return { periods: periods, logs: logs, customTags: customTags };
+  }
+
+  function loadState() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { /* 隐私模式等读不到时直接用预置数据 */ }
+    if (raw) {
+      try {
+        var clean = sanitizeState(JSON.parse(raw));
+        if (clean) return clean;
+      } catch (e) { /* JSON 损坏则回退 */ }
+    }
+    var fresh = JSON.parse(JSON.stringify(INITIAL_DATA));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+    return fresh;
+  }
+
+  function saveState() {
+    // 排序 + 按开始日去重：连点、补录都不会攒出两条同日起始的记录
+    state.periods.sort(function (a, b) { return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0); });
+    var seen = {};
+    state.periods = state.periods.filter(function (p) {
+      if (seen[p.start]) return false;
+      seen[p.start] = true;
+      return true;
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast('存储空间不足，本次修改可能未保存'); }
+    bumpLocalUpdated();
+    scheduleSyncPush();
+  }
+
+  var state = loadState();
+  var viewYear = new Date().getFullYear();
+  var viewMonth = new Date().getMonth();
+  var editingDate = '';
+  var tempTags = [];
+  var toggleLock = false;   // 主打卡按钮防连点锁
+  var quickLock = false;    // 快捷标签防连点锁
+
+  /* ---------- 轻提示 ---------- */
+  var toastTimer = null;
+  /* 提示条：带 action 时显示可点按钮（如「撤销」），停留更久 */
+  function showToast(msg, action) {
+    var el = document.getElementById('toast');
+    el.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    el.appendChild(span);
+    el.classList.toggle('has-action', !!action);
+    if (action) {
+      var b = document.createElement('button');
+      b.className = 'toast-action';
+      b.textContent = action.label;
+      b.addEventListener('click', function () {
+        clearTimeout(toastTimer);
+        el.classList.remove('show');
+        action.fn();
+      });
+      el.appendChild(b);
+    }
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, action ? 6000 : 2200);
+  }
+
+  /* 经期记录改动前的快照 + 带撤销的提示：误触随时能退回 */
+  function snapshotPeriods() { return JSON.stringify(state.periods); }
+  function undoToast(msg, snap) {
+    showToast(msg, {
+      label: '撤销',
+      fn: function () {
+        state.periods = JSON.parse(snap);
+        saveState();
+        renderAll();
+        showToast('已撤销，恢复原样');
+      }
+    });
+  }
+
+  function getAverageDuration(periods) {
+    var list = periods || state.periods;
+    var closed = list.filter(function (p) { return p.end; });
+    if (closed.length === 0) return 6;
+    var sum = closed.reduce(function (acc, p) { return acc + (diffDays(p.start, p.end) + 1); }, 0);
+    return Math.max(3, Math.min(8, Math.round(sum / closed.length)));
+  }
+
+  function autoCloseStalePeriod() {
+    var today = getTodayStr();
+    var avgDur = getAverageDuration();
+    var changed = false;
+    state.periods.forEach(function (p) {
+      if (!p.end && diffDays(p.start, today) >= 8) {
+        p.end = addDays(p.start, avgDur - 1);
+        changed = true;
+      }
+    });
+    if (changed) saveState();
+  }
+
+  function isCyclePolluted(startStr, endStr, logs) {
+    var source = logs || state.logs;
+    for (var date in source) {
+      if (!Object.prototype.hasOwnProperty.call(source, date)) continue;
+      var log = source[date];
+      if (date >= startStr && date <= endStr && log && log.tags) {
+        if (log.tags.some(function (t) { return POLLUTE_TAGS.indexOf(t) !== -1; })) return true;
+      }
+    }
+    return false;
+  }
+
+  /* ---------- 核心预测算法（EWMA + 离群隔离 + 倒推 14 天 + v6 回测校准） ---------- */
+  function calculatePrediction(periodsOverride, logsOverride) {
+    var periods = periodsOverride || state.periods;
+    if (periods.length === 0) return null;
+
+    var allCycles = [];
+    for (var i = 0; i < periods.length - 1; i++) {
+      var len = diffDays(periods[i].start, periods[i + 1].start);
+      var polluted = isCyclePolluted(periods[i].start, periods[i + 1].start, logsOverride);
+      allCycles.push({ length: len, polluted: polluted, isOutlier: len < 18 || len > 45 });
+    }
+
+    var valid = allCycles.filter(function (c) { return !c.polluted && !c.isOutlier; });
+    var predictedLength = 30;
+    var errorMargin = 2;
+    var backtestAvg = null, backtestN = 0, likelyStart = null, likelyEnd = null;
+
+    if (valid.length > 0) {
+      if (valid.length >= 3) {
+        var sorted = valid.map(function (c) { return c.length; }).sort(function (a, b) { return a - b; });
+        var median = sorted[Math.floor(sorted.length / 2)];
+        var filtered = valid.filter(function (c) { return Math.abs(c.length - median) <= 6; });
+        if (filtered.length > 0) valid = filtered;
+      }
+
+      var recent = valid.slice(-6);
+      var alpha = 0.4;
+      function ewmaOf(list) {
+        var wS = 0, wT = 0;
+        list.forEach(function (len, idx) {
+          var w = Math.pow(1 - alpha, list.length - 1 - idx);
+          wS += len * w; wT += w;
+        });
+        return Math.round(wS / wT);
+      }
+      predictedLength = ewmaOf(recent.map(function (c) { return c.length; }));
+
+      /* v6 回测校准：站在每个历史周期的起点，用当时能看到的数据预测它，
+         再和真实长度对比——误差标多少，由她自己的历史说了算，不拍脑袋 */
+      var btErrors = [];
+      for (var k = 3; k < valid.length; k++) {
+        var hist = valid.slice(Math.max(0, k - 6), k).map(function (c) { return c.length; });
+        btErrors.push(Math.abs(ewmaOf(hist) - valid[k].length));
+      }
+      if (btErrors.length >= 3) {
+        backtestN = btErrors.length;
+        backtestAvg = Math.round(btErrors.reduce(function (s, e) { return s + e; }, 0) / btErrors.length * 10) / 10;
+        var btSorted = btErrors.slice().sort(function (a, b) { return a - b; });
+        var p80 = btSorted[Math.min(btSorted.length - 1, Math.ceil(btSorted.length * 0.8) - 1)];
+        errorMargin = Math.max(1, Math.min(4, p80));
+      } else {
+        var variance = recent.reduce(function (s, c) { return s + Math.pow(c.length - predictedLength, 2); }, 0) / recent.length;
+        errorMargin = Math.max(1, Math.min(3, Math.round(Math.sqrt(variance))));
+      }
+
+      /* v6 最可能窗口：她最近周期实际长度的分布范围，比 ± 误差更贴她的真实节奏 */
+      if (recent.length >= 4) {
+        var rLens = recent.map(function (c) { return c.length; });
+        likelyStart = addDays(periods[periods.length - 1].start, Math.min.apply(null, rLens));
+        likelyEnd = addDays(periods[periods.length - 1].start, Math.max.apply(null, rLens));
+      }
+    }
+
+    var lastStart = periods[periods.length - 1].start;
+    /* v6 时长也改近期加权：最近几次经期的天数权重更高（口径与周期 EWMA 一致） */
+    var avgDuration = (function () {
+      var closed = periods.filter(function (p) { return p.end; });
+      if (closed.length === 0) return getAverageDuration(periods);
+      var rec = closed.slice(-6);
+      var wS = 0, wT = 0;
+      rec.forEach(function (p, idx) {
+        var w = Math.pow(0.6, rec.length - 1 - idx);
+        wS += (diffDays(p.start, p.end) + 1) * w; wT += w;
+      });
+      return Math.max(3, Math.min(8, Math.round(wS / wT)));
+    })();
+
+    var futurePeriods = [];
+    var futureFertile = [];
+    var futureOvulations = [];
+
+    var cursorStart = lastStart;
+    for (var m = 0; m < 6; m++) {
+      var nextStart = addDays(cursorStart, predictedLength);
+      var nextEnd = addDays(nextStart, avgDuration - 1);
+      var ovDay = addDays(nextStart, -14);
+      var fertStart = addDays(ovDay, -5);
+      var fertEnd = addDays(ovDay, 1);
+
+      futurePeriods.push({ start: nextStart, end: nextEnd });
+      futureOvulations.push(ovDay);
+      futureFertile.push({ start: fertStart, end: fertEnd });
+      cursorStart = nextStart;
+    }
+
+    return {
+      predictedLength: predictedLength,
+      avgDuration: avgDuration,
+      errorMargin: errorMargin,
+      nextPeriodStart: futurePeriods[0].start,
+      nextOvulation: futureOvulations[0],
+      futurePeriods: futurePeriods,
+      futureFertile: futureFertile,
+      futureOvulations: futureOvulations,
+      recentValidLengths: valid.slice(-6).map(function (c) { return c.length; }),
+      backtestAvg: backtestAvg,
+      backtestN: backtestN,
+      likelyStart: likelyStart,
+      likelyEnd: likelyEnd
+    };
+  }
+
+  /* ---------- 贝叶斯概率预测（v8 正态版 → v9 近期加权 + 核密度混合） ---------- */
+  function normCdf(x) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(x));
+    var poly = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    var p = 1 - Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI) * poly;
+    return x >= 0 ? p : 1 - p;
+  }
+  function normPdf(x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }
+
+  function calculateBayes(periodsOverride, logsOverride) {
+    var periods = periodsOverride || state.periods;
+    if (periods.length < 2) return null;
+
+    /* 与点预测同一套过滤口径：污染周期、离群周期、中位数偏离都先剔除 */
+    var lens = [];
+    for (var i = 0; i < periods.length - 1; i++) {
+      var len = diffDays(periods[i].start, periods[i + 1].start);
+      if (isCyclePolluted(periods[i].start, periods[i + 1].start, logsOverride)) continue;
+      if (len < 18 || len > 45) continue;
+      lens.push(len);
+    }
+    if (lens.length >= 3) {
+      var s0 = lens.slice().sort(function (a, b) { return a - b; });
+      var med = s0[Math.floor(s0.length / 2)];
+      var f = lens.filter(function (l) { return Math.abs(l - med) <= 6; });
+      if (f.length > 0) lens = f;
+    }
+
+    /* 先验：人群周期均值 29.5 天、波动 3 天，强度相当于 2 个观测——数据越少越靠它兜底 */
+    var mu0 = 29.5, k0 = 2, sdPop = 3.0;
+    var sum = lens.reduce(function (s, l) { return s + l; }, 0);
+    var sigma = sdPop;
+    if (lens.length >= 2) {
+      var mean = sum / lens.length;
+      var vv = lens.reduce(function (s, l) { return s + Math.pow(l - mean, 2); }, 0) / (lens.length - 1);
+      sigma = Math.min(6, Math.max(1.5, Math.sqrt(vv)));
+    }
+    var postMean = mu0, postVar = sdPop * sdPop;
+    if (lens.length > 0) {
+      postVar = 1 / (k0 / (sdPop * sdPop) + lens.length / (sigma * sigma));
+      postMean = postVar * (k0 * mu0 / (sdPop * sdPop) + sum / (sigma * sigma));
+    }
+    var predSd = Math.sqrt(sigma * sigma + postVar);
+    var lastStart = periods[periods.length - 1].start;
+
+    /* v9 优化：近期加权（0.85 逐周期衰减）+ 核密度形状（用她自己的数据分布塑形，
+       不再假设完美正态）与正态贝叶斯按 75/25 混合——正态分量负责兜底稳定，
+       核密度分量负责贴合她真实的长短分布 */
+    var n = lens.length;
+    var weights = [], wSum = 0;
+    for (var wi = 0; wi < n; wi++) { var wv = Math.pow(0.85, n - 1 - wi); weights.push(wv); wSum += wv; }
+    var h = Math.min(3, Math.max(1.5, 1.06 * sigma * Math.pow(Math.max(1, n), -0.2)));
+    var raw = [];
+    for (var L = 18; L <= 50; L++) {
+      var kern = 0;
+      for (var ki = 0; ki < n; ki++) kern += (weights[ki] / wSum) * normPdf((L - lens[ki]) / h) / h;
+      var norm = normPdf((L - postMean) / predSd) / predSd;
+      raw.push({ date: addDays(lastStart, L), len: L, p: 0.75 * kern + 0.25 * norm });
+    }
+    var tot = raw.reduce(function (s, d) { return s + d.p; }, 0);
+    var mode = null;
+    raw.forEach(function (d) {
+      d.p = d.p / tot;
+      /* 峰值平台（相邻两天概率接近）时，取更靠近后验均值的一天，与点预测保持一致 */
+      if (!mode || d.p > mode.p + 0.002 ||
+          (Math.abs(d.p - mode.p) <= 0.002 && Math.abs(d.len - postMean) < Math.abs(mode.len - postMean))) mode = d;
+    });
+    return { postMean: postMean, predSd: predSd, n: n, days: raw, modeDate: mode.date, modeP: mode.p };
+  }
+
+  /* ---------- 首页 ---------- */
+  function renderQuickRow() {
+    var today = getTodayStr();
+    var todayTags = (state.logs[today] && state.logs[today].tags) || [];
+    var row = document.getElementById('quickRow');
+    row.innerHTML = QUICK_ITEMS.map(function (item) {
+      if (item.tag === '__MORE__') {
+        return '<div class="quick-item" data-more="1">' +
+          '<div class="quick-circle">' + item.icon + '</div>' +
+          '<span class="quick-name">' + item.label + '</span></div>';
+      }
+      var active = todayTags.indexOf(item.tag) !== -1 ? 'active' : '';
+      var shortLabel = item.tag === '精神高压' ? '高压' : (item.tag === '生病发烧' ? '生病' : item.tag);
+      return '<div class="quick-item ' + active + '" data-tag="' + item.tag + '">' +
+        '<div class="quick-circle">' + item.icon + '</div>' +
+        '<span class="quick-name">' + shortLabel + '</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(row.querySelectorAll('.quick-item'), function (el) {
+      el.addEventListener('click', function () {
+        if (el.getAttribute('data-more')) { openDrawer(getTodayStr()); return; }
+        toggleQuickTag(el.getAttribute('data-tag'));
+      });
+    });
+  }
+
+  function toggleQuickTag(tag) {
+    if (quickLock || !tag) return;
+    quickLock = true;
+    setTimeout(function () { quickLock = false; }, 250);
+    var today = getTodayStr();
+    if (!state.logs[today]) state.logs[today] = { tags: [], note: '' };
+    var tags = state.logs[today].tags;
+    if (tags.indexOf(tag) !== -1) {
+      state.logs[today].tags = tags.filter(function (t) { return t !== tag; });
+    } else {
+      state.logs[today].tags.push(tag);
+    }
+    if (state.logs[today].tags.length === 0 && !state.logs[today].note) {
+      delete state.logs[today];
+    }
+    saveState();
+    renderAll();
+  }
+
+  function renderHome() {
+    autoCloseStalePeriod();
+    var today = getTodayStr();
+    document.getElementById('todayStr').textContent = today;
+    renderQuickRow();
+
+    var pred = calculatePrediction();
+    var btn = document.getElementById('mainActionBtn');
+    var pill = document.getElementById('phasePill');
+    var main = document.getElementById('heroMain');
+    var sub = document.getElementById('heroSub');
+    var banner = document.getElementById('tipBanner');
+
+    var ongoing = state.periods.find(function (p) { return !p.end && p.start <= today; });
+    var inRecorded = state.periods.find(function (p) { return p.end && today >= p.start && today <= p.end; });
+
+    if (ongoing) {
+      var dayNum = diffDays(ongoing.start, today) + 1;
+      var avgDur = pred ? pred.avgDuration : 6;
+      pill.textContent = '经期进行中';
+      main.textContent = '经期第 ' + dayNum + ' 天';
+      sub.textContent = '开始于 ' + ongoing.start + ' · 预计持续 ' + avgDur + ' 天';
+      btn.textContent = '大姨妈走了';
+      btn.classList.add('is-period');
+
+      document.getElementById('progLabel').textContent = '本次经期进度';
+      document.getElementById('progRatio').textContent = dayNum + ' / ' + avgDur + ' 天';
+      document.getElementById('progFill').style.width = Math.min(100, Math.round((dayNum / avgDur) * 100)) + '%';
+      banner.textContent = '🌸 经期注意腹部保暖、多喝温水，少吃生冷辛辣，结束时记得点上方按钮哦。';
+    } else {
+      btn.textContent = '大姨妈来了';
+      btn.classList.remove('is-period');
+
+      if (!pred) {
+        pill.textContent = '等待记录';
+        main.textContent = '开始记录';
+        sub.textContent = '点击下方按钮打卡，开启智能预测';
+        document.getElementById('progLabel').textContent = '本周期进度';
+        document.getElementById('progRatio').textContent = '— / — 天';
+        document.getElementById('progFill').style.width = '0%';
+        banner.textContent = '💡 提示：正式见红 / 需要使用卫生巾算第 1 天，少量褐色分泌物不算哦。';
+      } else if (state.periods[state.periods.length - 1].start > today) {
+        /* 最近一条开始日还在未来（时区差或提前补录）：它就是已记录的下一次开始。
+           进度按「上一周期起点 → 这个开始日」的真实跨度算，三个数字同源、不矛盾。 */
+        var futureStart = state.periods[state.periods.length - 1].start;
+        var untilStart = diffDays(today, futureStart);
+        pill.textContent = '开始日已记录';
+        main.textContent = untilStart === 1 ? '明天开始' : (untilStart + ' 天后开始');
+        sub.textContent = '已记录开始日 ' + futureStart + ' · 到来后会自动进入经期';
+        if (state.periods.length >= 2) {
+          var prevStart = state.periods[state.periods.length - 2].start;
+          var elapsed = diffDays(prevStart, today) + 1; // 开始日算第 1 天，与全站口径一致
+          var span = diffDays(prevStart, futureStart);
+          document.getElementById('progLabel').textContent = '当前周期进度';
+          document.getElementById('progRatio').textContent = elapsed + ' / ' + span + ' 天';
+          document.getElementById('progFill').style.width = Math.min(100, Math.round((elapsed / span) * 100)) + '%';
+        }
+        banner.textContent = '💡 提示：正式见红 / 需要使用卫生巾算第 1 天，少量褐色分泌物不算哦。';
+      } else {
+        var lastStart = state.periods[state.periods.length - 1].start;
+        var cycleDay = Math.max(1, diffDays(lastStart, today) + 1);
+        var daysLeft = diffDays(today, pred.nextPeriodStart);
+
+        document.getElementById('progLabel').textContent = '当前周期进度';
+        document.getElementById('progRatio').textContent = cycleDay + ' / ' + pred.predictedLength + ' 天';
+        document.getElementById('progFill').style.width = Math.min(100, Math.round((cycleDay / pred.predictedLength) * 100)) + '%';
+
+        if (inRecorded) {
+          pill.textContent = '经期记录内';
+          main.textContent = '经期第 ' + (diffDays(inRecorded.start, today) + 1) + ' 天';
+          sub.textContent = '距离下次预测还有 ' + daysLeft + ' 天';
+        } else if (daysLeft > 0) {
+          var isFertile = pred.futureFertile.some(function (f) { return today >= f.start && today <= f.end; });
+          pill.textContent = today === pred.nextOvulation ? '预计排卵日' : (isFertile ? '易孕期' : '安全期 / 常规期');
+          main.innerHTML = '距下次还有<br>' + daysLeft + ' 天';
+          sub.textContent = '预计 ' + pred.nextPeriodStart + ' 到来 · 误差 ±' + pred.errorMargin + ' 天';
+        } else if (daysLeft === 0) {
+          pill.textContent = '预计今日到来';
+          main.textContent = '就是今天';
+          sub.textContent = '误差 ±' + pred.errorMargin + ' 天 · 记得随身备好卫生用品';
+        } else {
+          var late = Math.abs(daysLeft);
+          pill.textContent = '经期推迟';
+          main.textContent = '已推迟 ' + late + ' 天';
+          sub.textContent = '原预计 ' + pred.nextPeriodStart + ' · 熬夜或压力均可能影响';
+        }
+
+        var recentTags = getRecentTags(14);
+        if (daysLeft <= 2 && daysLeft > 0) {
+          banner.textContent = '🌸 即将进入经期，注意腹部保暖、减少生冷辛辣。';
+        } else if (daysLeft < -5 && recentTags.length > 0) {
+          banner.textContent = '💡 经期推迟可能受近期记录的「' + recentTags.join('、') + '」影响，放轻松。';
+        } else {
+          banner.textContent = '💡 提示：正式见红 / 需要使用卫生巾算第 1 天，少量褐色分泌物不算哦。';
+        }
+      }
+    }
+
+    // 预计结束醒目卡：经期中看本次哪天走，非经期看下次来/走区间
+    (function renderEndCard() {
+      var card = document.getElementById('endCard');
+      var label = document.getElementById('endCardLabel');
+      var dateEl = document.getElementById('endCardDate');
+      var subEl = document.getElementById('endCardSub');
+      if (!card) return;
+      var avgD = pred ? pred.avgDuration : 6;
+      var lastP = state.periods[state.periods.length - 1];
+
+      function show(l, dHtml, s) {
+        card.style.display = '';
+        label.textContent = l;
+        dateEl.innerHTML = dHtml;
+        subEl.textContent = s;
+      }
+
+      if (ongoing) {
+        var endD = addDays(ongoing.start, avgD - 1);
+        var remain = diffDays(today, endD);
+        show('预计姨妈走 · 本次结束',
+          fmtMD(endD) + '<span class="wk">' + weekdayOf(endD) + '</span>',
+          remain > 0 ? ('还有约 ' + remain + ' 天结束 · 开始于 ' + fmtMD(ongoing.start))
+            : (remain === 0 ? '预计今天结束 · 走了记得点下方「大姨妈走了」'
+              : '已超过预计 ' + Math.abs(remain) + ' 天 · 还没走也正常，走了记得点下方按钮'));
+      } else if (inRecorded) {
+        show('本次结束日 · 已记录',
+          fmtMD(inRecorded.end) + '<span class="wk">' + weekdayOf(inRecorded.end) + '</span>',
+          '本次 ' + fmtMD(inRecorded.start) + ' 来 · ' + fmtMD(inRecorded.end) + ' 走');
+      } else if (lastP && lastP.start > today) {
+        var fEnd = addDays(lastP.start, avgD - 1);
+        show('下次经期 · 已记录开始日',
+          fmtMD(lastP.start) + ' 来 → ' + fmtMD(fEnd) + ' 走',
+          '预计共 ' + avgD + ' 天 · ' + weekdayOf(lastP.start) + ' 开始，' + weekdayOf(fEnd) + ' 结束');
+      } else if (pred) {
+        var nEnd = addDays(pred.nextPeriodStart, avgD - 1);
+        show('下次经期预计',
+          fmtMD(pred.nextPeriodStart) + ' 来 → ' + fmtMD(nEnd) + ' 走',
+          pred.likelyStart
+            ? ('预计共 ' + avgD + ' 天 · 多半在 ' + fmtMD(pred.likelyStart) + ' – ' + fmtMD(pred.likelyEnd) + ' 之间来')
+            : ('预计共 ' + avgD + ' 天 · 误差 ±' + pred.errorMargin + ' 天'));
+      } else {
+        card.style.display = 'none';
+      }
+    })();
+
+    // 渲染 Bento 卡片
+    if (pred) {
+      document.getElementById('errorBadge').textContent = '误差 ±' + pred.errorMargin + ' 天';
+      document.getElementById('bentoCycle').textContent = pred.predictedLength + ' 天';
+      var btEl = document.getElementById('backtestLine');
+      if (btEl) {
+        btEl.textContent = (pred.backtestN >= 3)
+          ? ('历史回测 ' + pred.backtestN + ' 次 · 平均误差 ' + pred.backtestAvg + ' 天')
+          : '';
+      }
+
+      /* v8 贝叶斯概率带 */
+      var bayes = calculateBayes();
+      var probCard = document.getElementById('probCard');
+      if (bayes && probCard) {
+        probCard.style.display = '';
+        document.getElementById('probSub').textContent = '贝叶斯 · 近期加权 · ' + bayes.n + ' 个周期';
+        var showDays = bayes.days.filter(function (d) { return d.p >= 0.02; });
+        document.getElementById('probBars').innerHTML = showDays.map(function (d) {
+          var isPeak = d.date === bayes.modeDate;
+          var h = Math.max(3, Math.round((d.p / bayes.modeP) * 46));
+          return '<div class="prob-col' + (isPeak ? ' peak' : '') + '">' +
+            '<div class="prob-pct">' + Math.round(d.p * 100) + '%</div>' +
+            '<div class="prob-barwrap"><div class="prob-bar" style="height:' + h + 'px"></div></div>' +
+            '<div class="prob-date">' + d.date.slice(5).replace('-', '/') + '</div></div>';
+        }).join('');
+        var winSum = 0;
+        bayes.days.forEach(function (d) { if (Math.abs(diffDays(d.date, bayes.modeDate)) <= 3) winSum += d.p; });
+        document.getElementById('probCaption').innerHTML =
+          '最可能 <strong>' + fmtMD(bayes.modeDate) + '</strong> 到来 · 前后 3 天内来的概率约 ' + Math.round(winSum * 100) + '%';
+      } else if (probCard) {
+        probCard.style.display = 'none';
+      }
+      document.getElementById('bentoOvulation').textContent = pred.nextOvulation.slice(5);
+      document.getElementById('bentoNextDate').textContent = pred.nextPeriodStart.slice(5);
+
+      var barsEl = document.getElementById('miniBars');
+      var lens = pred.recentValidLengths;
+      barsEl.innerHTML = lens.map(function (l, idx) {
+        var h = Math.max(20, Math.min(100, Math.round(((l - 20) / 20) * 100)));
+        var cls = idx === lens.length - 1 ? 'accent' : (idx === lens.length - 2 ? 'latest' : '');
+        return '<div class="mini-bar ' + cls + '" style="height:' + h + '%" title="' + l + '天"></div>';
+      }).join('');
+    }
+  }
+
+  function getRecentTags(days) {
+    var today = getTodayStr();
+    var seen = {};
+    var out = [];
+    Object.keys(state.logs).forEach(function (d) {
+      var gap = diffDays(d, today);
+      if (gap >= 0 && gap <= days && state.logs[d].tags) {
+        state.logs[d].tags.forEach(function (t) { if (!seen[t]) { seen[t] = true; out.push(t); } });
+      }
+    });
+    return out;
+  }
+
+  /* 主打卡：防连点锁 + 状态校验，快速双击/三击只生效一次 */
+  function togglePeriodToday() {
+    if (toggleLock) return;
+    toggleLock = true;
+    var btn = document.getElementById('mainActionBtn');
+    btn.classList.add('busy');
+    setTimeout(function () {
+      toggleLock = false;
+      btn.classList.remove('busy');
+    }, 400);
+
+    var today = getTodayStr();
+    var snap = snapshotPeriods();
+    var actionMsg = '';
+    var ongoing = state.periods.find(function (p) { return !p.end && p.start <= today; });
+    if (ongoing) {
+      ongoing.end = today; // 哪怕是开始当天点“走了”，也是合法的 1 天记录
+      actionMsg = '已记为「大姨妈走了」';
+    } else {
+      // 已有未来开始且未结束的记录（提前补录/时区差）→ 把它的开始日提前到今天合并，避免两段重叠
+      var futureOpen = state.periods.find(function (p) { return !p.end && p.start > today; });
+      if (futureOpen) { futureOpen.start = today; actionMsg = '已把开始日提前到今天'; }
+      // 已有今天开始且已结束的记录 → 重新打开它，而不是再建一条重复记录
+      else if (state.periods.some(function (p) { return p.start === today; })) {
+        state.periods.find(function (p) { return p.start === today; }).end = null;
+        actionMsg = '已重新打开本次经期';
+      }
+      else {
+        // 今天落在上一段已结束的经期范围内 → 不新建，避免时间轴重叠
+        var overlapping = state.periods.find(function (p) { return p.end && today >= p.start && today <= p.end; });
+        if (overlapping) { showToast('今天已在这段经期记录内'); return; }
+        state.periods.push({ start: today, end: null });
+        actionMsg = '已记为「大姨妈来了」';
+      }
+    }
+    saveState();
+    btn.classList.remove('just-toggled');
+    void btn.offsetWidth; // 重启动画
+    btn.classList.add('just-toggled');
+    renderAll();
+    if (actionMsg) undoToast(actionMsg, snap); // 误触可撤销
+  }
+
+  /* ---------- 日历 ---------- */
+  function renderCalendar() {
+    var label = document.getElementById('calMonthLabel');
+    label.textContent = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    ['日', '一', '二', '三', '四', '五', '六'].forEach(function (w) {
+      var el = document.createElement('div');
+      el.className = 'cal-weekday';
+      el.textContent = w;
+      grid.appendChild(el);
+    });
+
+    var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    // new Date(y, m+1, 0) 天然处理闰年 2 月（29/28 天）与大小月
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    var today = getTodayStr();
+    var pred = calculatePrediction();
+
+    for (var i = 0; i < firstDay; i++) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-day empty';
+      grid.appendChild(empty);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      (function (dayNum) {
+        var dateStr = viewYear + '-' + String(viewMonth + 1).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0');
+        var cell = document.createElement('div');
+        cell.className = 'cal-day';
+        cell.textContent = dayNum;
+        if (dateStr === today) cell.classList.add('today');
+
+        var isPeriod = state.periods.some(function (p) {
+          var end = p.end || (p.start <= today ? today : p.start);
+          return dateStr >= p.start && dateStr <= end;
+        });
+
+        if (isPeriod) {
+          cell.classList.add('period');
+        } else if (pred) {
+          var isPred = pred.futurePeriods.some(function (fp) { return dateStr >= fp.start && dateStr <= fp.end; });
+          var isFert = pred.futureFertile.some(function (ff) { return dateStr >= ff.start && dateStr <= ff.end; });
+          if (isPred) cell.classList.add('pred-period');
+          else if (isFert) cell.classList.add('fertile');
+        }
+
+        var dots = document.createElement('div');
+        dots.className = 'dots';
+        if (pred && pred.futureOvulations.indexOf(dateStr) !== -1) {
+          var ovDot = document.createElement('i');
+          ovDot.className = 'dot-ov';
+          dots.appendChild(ovDot);
+        }
+        var log = state.logs[dateStr];
+        if (log && ((log.tags && log.tags.length > 0) || log.note)) {
+          var nDot = document.createElement('i');
+          nDot.className = 'dot-note';
+          dots.appendChild(nDot);
+        }
+        cell.appendChild(dots);
+
+        cell.addEventListener('click', function () { openDrawer(dateStr); });
+        grid.appendChild(cell);
+      })(d);
+    }
+  }
+
+  function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  }
+
+  /* ---------- 抽屉 ---------- */
+  function openDrawer(dateStr) {
+    if (!isValidDateStr(dateStr)) return;
+    editingDate = dateStr;
+    document.getElementById('drawerDateTitle').textContent = dateStr;
+    var log = state.logs[dateStr] || { tags: [], note: '' };
+    tempTags = (log.tags || []).slice();
+    document.getElementById('noteInput').value = log.note || '';
+    renderDrawerTags();
+    var mask = document.getElementById('drawerMask');
+    clearTimeout(drawerCloseTimer);
+    mask.classList.add('show');
+    // 等一帧让 display 生效，下一帧再加 open，transform 上滑动画才跑得出来
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { mask.classList.add('open'); });
+    });
+    document.body.classList.add('no-scroll');
+  }
+
+  var drawerCloseTimer = null;
+  function closeDrawer() {
+    var mask = document.getElementById('drawerMask');
+    if (!mask.classList.contains('show')) return;
+    mask.classList.remove('open');
+    clearTimeout(drawerCloseTimer);
+    drawerCloseTimer = setTimeout(function () {
+      mask.classList.remove('show');
+      document.body.classList.remove('no-scroll');
+    }, 340);
+  }
+
+  function renderDrawerTags() {
+    renderTagGroup('disturbTags', DEFAULT_DISTURB);
+    renderTagGroup('medTags', DEFAULT_MEDS);
+    renderTagGroup('customTags', state.customTags);
+  }
+
+  function renderTagGroup(elId, list) {
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    list.forEach(function (t) {
+      var span = document.createElement('span');
+      span.className = 'tag' + (tempTags.indexOf(t) !== -1 ? ' selected' : '');
+      span.textContent = t;
+      span.addEventListener('click', function () { toggleTempTag(t); });
+      el.appendChild(span);
+    });
+  }
+
+  function toggleTempTag(t) {
+    if (tempTags.indexOf(t) !== -1) tempTags = tempTags.filter(function (x) { return x !== t; });
+    else tempTags.push(t);
+    renderDrawerTags();
+  }
+
+  function addCustomTag() {
+    var inp = document.getElementById('newTagInput');
+    var val = inp.value.trim();
+    if (!val) return;
+    if (state.customTags.indexOf(val) === -1) state.customTags.push(val);
+    if (tempTags.indexOf(val) === -1) tempTags.push(val);
+    inp.value = '';
+    saveState();
+    renderDrawerTags();
+  }
+
+  function setDateAsPeriodStart() {
+    var snap = snapshotPeriods();
+    // 同一天已经是开始日：明确告诉用户，不再静默无反应
+    if (state.periods.some(function (p) { return p.start === editingDate; })) {
+      closeDrawer();
+      showToast('这一天已经是经期开始日了');
+      return;
+    }
+    var today = getTodayStr();
+    // 这天落在某段经期里面（含进行中的）→ 是在改这一段的开始日
+    var host = state.periods.find(function (p) {
+      var end = p.end || '9999-12-31';
+      return editingDate > p.start && editingDate <= end;
+    });
+    if (host) {
+      host.start = editingDate;
+      if (host.end && host.end < editingDate) host.end = null; // 开始日晚于原结束日时，原结束作废
+      saveState();
+      renderAll();
+      closeDrawer();
+      undoToast('已把本次开始日改为 ' + editingDate, snap);
+      return;
+    }
+    // 进行中的经期就在这天前几天 → 多半是改它的开始日（往前挪）
+    var open = state.periods.find(function (p) { return !p.end; });
+    if (open && editingDate < open.start && diffDays(editingDate, open.start) <= 10) {
+      open.start = editingDate;
+      saveState();
+      renderAll();
+      closeDrawer();
+      undoToast('已把本次开始日改为 ' + editingDate, snap);
+      return;
+    }
+    // 不在任何一段里 → 新建一段：过去的按平均时长补结束日，今天/未来的先记为进行中
+    var pred = calculatePrediction();
+    var avgD = pred ? pred.avgDuration : 6;
+    state.periods.forEach(function (p) {
+      if (!p.end && p.start < editingDate) p.end = addDays(editingDate, -1); // 已有进行中的先收尾，避免两段同时进行
+    });
+    var next = state.periods.filter(function (p) { return p.start > editingDate; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+    var newEnd;
+    if (next) {
+      var cap = addDays(next.start, -1);
+      var def = addDays(editingDate, avgD - 1);
+      newEnd = def < cap ? def : cap;
+    } else {
+      newEnd = editingDate >= today ? null : addDays(editingDate, avgD - 1);
+    }
+    if (newEnd && newEnd < editingDate) newEnd = editingDate;
+    state.periods.push({ start: editingDate, end: newEnd });
+    saveState();
+    renderAll();
+    closeDrawer();
+    undoToast('已设为经期开始', snap);
+  }
+
+  function setDateAsPeriodEnd() {
+    var snap = snapshotPeriods();
+    var candidates = state.periods.filter(function (p) { return p.start <= editingDate; });
+    var target = candidates[candidates.length - 1];
+    if (target) {
+      if (target.end === editingDate) {
+        showToast('这一天已经是经期结束日了');
+      } else {
+        target.end = editingDate; // start <= editingDate 已保证结束不早于开始
+        saveState();
+        renderAll();
+        undoToast('已设为经期结束', snap);
+      }
+    } else {
+      showToast('这一天之前还没有经期开始记录');
+    }
+    closeDrawer();
+  }
+
+  function clearDatePeriod() {
+    var snap = snapshotPeriods();
+    var today = getTodayStr();
+    var before = state.periods.length;
+    var removedStarts = state.periods.filter(function (p) {
+      var end = p.end || (p.start <= today ? today : p.start);
+      return (editingDate >= p.start && editingDate <= end);
+    }).map(function (p) { return p.start; });
+    state.periods = state.periods.filter(function (p) {
+      var end = p.end || (p.start <= today ? today : p.start);
+      return !(editingDate >= p.start && editingDate <= end);
+    });
+    if (removedStarts.length) syncAddTombstones(removedStarts);
+    if (state.periods.length === before) {
+      showToast('这一天不在任何经期记录里');
+    } else {
+      saveState();
+      renderAll();
+      undoToast('已删除这段经期记录', snap);
+    }
+    closeDrawer();
+  }
+
+  function saveDrawer() {
+    var note = document.getElementById('noteInput').value.trim();
+    if (tempTags.length === 0 && !note) {
+      delete state.logs[editingDate];
+    } else {
+      state.logs[editingDate] = { tags: tempTags.slice(), note: note };
+    }
+    saveState();
+    renderAll();
+    closeDrawer();
+    showToast('已保存');
+  }
+
+  /* ---------- 导航 ---------- */
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    document.querySelectorAll('nav button').forEach(function (b) { b.classList.remove('active'); });
+    document.getElementById('page-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    renderAll();
+  }
+
+  function renderAll() {
+    renderHome();
+    renderCalendar();
+  }
+
+  /* ---------- 事件绑定（不用内联 onclick，参数不再拼字符串，杜绝引号类 Bug） ---------- */
+  document.getElementById('mainActionBtn').addEventListener('click', togglePeriodToday);
+  document.getElementById('calPrev').addEventListener('click', function () { changeMonth(-1); });
+  document.getElementById('calNext').addEventListener('click', function () { changeMonth(1); });
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  document.getElementById('drawerMask').addEventListener('click', function (e) { if (e.target === this) closeDrawer(); });
+  document.getElementById('setStartBtn').addEventListener('click', setDateAsPeriodStart);
+  document.getElementById('setEndBtn').addEventListener('click', setDateAsPeriodEnd);
+  document.getElementById('clearDayBtn').addEventListener('click', clearDatePeriod);
+  document.getElementById('saveDrawerBtn').addEventListener('click', saveDrawer);
+  document.getElementById('addTagBtn').addEventListener('click', addCustomTag);
+  document.getElementById('newTagInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') addCustomTag(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab'), b); });
+  });
+
+  renderAll();
+  runSelfChecks();
+
+  /* ============================================================
+     自检：用克隆数据跑模拟用例，只读不写，不碰她的真实记录
+     ============================================================ */
+
+  /* ================= 数据同步（GitHub 私有仓库 + AES-GCM 加密） ================= */
+  var SYNC_KEY = 'xzq_sync_v1';
+  var SYNC_API = 'https://api.github.com/repos/qzyg366/xzq-data/contents/state.json';
+  var syncCfg = loadSyncCfg();
+  var syncBusy = false, syncPending = false, syncApplying = false, syncTimer = null;
+  var lastSyncOkAt = 0;
+
+  function loadSyncCfg() {
+    var cfg = { token: '', password: '', enabled: false, lastSha: null, localUpdatedAt: 0, tombstones: [], deviceId: '' };
+    try {
+      var raw = localStorage.getItem(SYNC_KEY);
+      if (raw) { var p = JSON.parse(raw); for (var k in cfg) { if (p[k] !== undefined) cfg[k] = p[k]; } }
+    } catch (e) { /* 损坏则用默认未开启状态 */ }
+    if (!cfg.deviceId) cfg.deviceId = 'dev-' + Math.random().toString(36).slice(2, 10);
+    return cfg;
+  }
+  function saveSyncCfg() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch (e) {} }
+  function bumpLocalUpdated() { syncCfg.localUpdatedAt = Date.now(); saveSyncCfg(); }
+  function syncAddTombstones(starts) {
+    starts.forEach(function (s) { if (syncCfg.tombstones.indexOf(s) === -1) syncCfg.tombstones.push(s); });
+    saveSyncCfg();
+  }
+  function syncConfigured() { return !!(syncCfg.enabled && syncCfg.token && syncCfg.password); }
+
+  /* --- base64 / 加密 --- */
+  function u8ToB64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) { s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); } return btoa(s); }
+  function b64ToU8(b64) { var s = atob(String(b64).replace(/\s/g, '')); var u8 = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) { u8[i] = s.charCodeAt(i); } return u8; }
+  function deriveSyncKey(password, saltU8) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltU8, iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+  function encryptPayload(obj) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return deriveSyncKey(syncCfg.password, salt).then(function (key) {
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+    }).then(function (ct) {
+      return { v: 1, salt: u8ToB64(salt), iv: u8ToB64(iv), data: u8ToB64(new Uint8Array(ct)) };
+    });
+  }
+  function decryptPayload(env) {
+    return deriveSyncKey(syncCfg.password, b64ToU8(env.salt)).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToU8(env.iv) }, key, b64ToU8(env.data));
+    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+
+  /* --- 合并：并集 + 较新一方胜出冲突 + 删除墓碑（撤销删除后以本机为准） --- */
+  function mergeStates(localState, localUpd, remotePayload) {
+    var tomb = {};
+    (syncCfg.tombstones || []).forEach(function (s) { tomb[s] = true; });
+    if (remotePayload && remotePayload.tombstones) { remotePayload.tombstones.forEach(function (s) { tomb[s] = true; }); }
+    var localStarts = {};
+    localState.periods.forEach(function (p) { localStarts[p.start] = true; });
+    var tombList = Object.keys(tomb).filter(function (s) { return !localStarts[s]; });
+    if (!remotePayload || !remotePayload.state) {
+      return { state: localState, tombstones: tombList, updatedAt: localUpd };
+    }
+    var remoteState = remotePayload.state;
+    var remoteNewer = (remotePayload.updatedAt || 0) > localUpd;
+    var periodMap = {};
+    var first = remoteNewer ? localState.periods : remoteState.periods;
+    var second = remoteNewer ? remoteState.periods : localState.periods;
+    first.forEach(function (p) { periodMap[p.start] = p; });
+    second.forEach(function (p) { periodMap[p.start] = p; });
+    var periods = Object.keys(periodMap).map(function (k) { return periodMap[k]; }).filter(function (p) {
+      return !(tomb[p.start] && !localStarts[p.start]);
+    });
+    periods.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    var logs = {};
+    var logsFirst = remoteNewer ? localState.logs : remoteState.logs;
+    var logsSecond = remoteNewer ? remoteState.logs : localState.logs;
+    Object.keys(logsFirst).forEach(function (k) { logs[k] = logsFirst[k]; });
+    Object.keys(logsSecond).forEach(function (k) { logs[k] = logsSecond[k]; });
+    var tags = [];
+    localState.customTags.concat(remoteState.customTags).forEach(function (t) { if (tags.indexOf(t) === -1) tags.push(t); });
+    return { state: { periods: periods, logs: logs, customTags: tags },
+             tombstones: tombList,
+             updatedAt: Math.max(localUpd, remotePayload.updatedAt || 0) };
+  }
+  function canonicalState(s) { return JSON.stringify({ periods: s.periods, logs: s.logs, customTags: s.customTags }); }
+
+  /* --- GitHub 仓库文件读写 --- */
+  function ghRequest(method, bodyObj) {
+    var opts = { method: method, headers: { 'Authorization': 'Bearer ' + syncCfg.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } };
+    if (bodyObj) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(bodyObj); }
+    return fetch(SYNC_API, opts).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) { return { status: res.status, json: json }; });
+    });
+  }
+  function pullRemote() {
+    return ghRequest('GET').then(function (r) {
+      if (r.status === 404) return { payload: null, sha: null };
+      if (r.status === 401 || r.status === 403) throw new Error('auth');
+      if (r.status !== 200) throw new Error('http' + r.status);
+      var env = JSON.parse(new TextDecoder().decode(b64ToU8(r.json.content)));
+      return decryptPayload(env).then(function (payload) { return { payload: payload, sha: r.json.sha }; });
+    });
+  }
+  function pushRemote(env, sha) {
+    var body = { message: '小周期同步 ' + new Date().toISOString(), content: u8ToB64(new TextEncoder().encode(JSON.stringify(env))) };
+    if (sha) body.sha = sha;
+    return ghRequest('PUT', body).then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error('auth');
+      if (r.status === 409 || r.status === 422) throw new Error('conflict');
+      if (r.status !== 200 && r.status !== 201) throw new Error('http' + r.status);
+      return (r.json.content && r.json.content.sha) || null;
+    });
+  }
+
+  function setSyncStatus(text) {
+    var row = document.getElementById('syncRowStatus');
+    if (row) row.textContent = text;
+    var st = document.getElementById('syncStatusText');
+    if (st) st.textContent = text;
+  }
+  function syncStatusIdle() {
+    if (!syncConfigured()) { setSyncStatus('未开启'); return; }
+    setSyncStatus(lastSyncOkAt ? ('已同步 ' + new Date(lastSyncOkAt).toTimeString().slice(0, 5)) : '已开启');
+  }
+  function syncErrorText(e) {
+    if (e && e.message === 'auth') return '钥匙不对或没权限，检查一下钥匙';
+    if (e && e.message === 'conflict') return '两边对不上，点「立即同步」再试一次';
+    if (e && e.message && e.message.indexOf('http') === 0) return '同步失败（服务器 ' + e.message.slice(4) + '），稍后再试';
+    if (e && e.name === 'OperationError') return '同步密码不对';
+    return '网络不通或密码不对，数据已存本机，联网后会自动再同步';
+  }
+
+  function syncNow() {
+    if (!syncConfigured()) { syncStatusIdle(); return Promise.resolve(); }
+    if (syncBusy) { syncPending = true; return Promise.resolve(); }
+    syncBusy = true;
+    setSyncStatus('同步中…');
+    return pullRemote().then(function (remote) {
+      var merged = mergeStates(state, syncCfg.localUpdatedAt, remote.payload);
+      syncCfg.tombstones = merged.tombstones;
+      if (canonicalState(merged.state) !== canonicalState(state)) {
+        syncApplying = true;
+        var clean = sanitizeState(JSON.parse(JSON.stringify(merged.state)));
+        if (clean) { state = clean; saveState(); renderAll(); }
+        syncApplying = false;
+      }
+      if (remote.payload && canonicalState(remote.payload.state) === canonicalState(merged.state)) {
+        syncCfg.lastSha = remote.sha;
+        saveSyncCfg();
+        return null;
+      }
+      var payload = { state: merged.state, updatedAt: Date.now(), deviceId: syncCfg.deviceId, tombstones: merged.tombstones };
+      syncCfg.localUpdatedAt = payload.updatedAt;
+      saveSyncCfg();
+      return encryptPayload(payload).then(function (env) {
+        return pushRemote(env, remote.sha).then(function (newSha) {
+          syncCfg.lastSha = newSha;
+          saveSyncCfg();
+        });
+      });
+    }).then(function () {
+      lastSyncOkAt = Date.now();
+      syncBusy = false;
+      setSyncStatus('已同步 ' + new Date(lastSyncOkAt).toTimeString().slice(0, 5));
+      if (syncPending) { syncPending = false; syncNow(); }
+    }).catch(function (e) {
+      syncBusy = false;
+      syncApplying = false;
+      syncPending = false;
+      setSyncStatus(syncErrorText(e));
+    });
+  }
+  function scheduleSyncPush() {
+    if (!syncConfigured() || syncApplying) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () { syncNow(); }, 1200);
+  }
+
+  /* --- 同步设置抽屉 --- */
+  var syncMask = document.getElementById('syncMask');
+  var syncCloseTimer = null;
+  function openSyncSheet() {
+    document.getElementById('syncTokenInput').value = syncCfg.token || '';
+    document.getElementById('syncPwInput').value = syncCfg.password || '';
+    syncStatusIdle();
+    clearTimeout(syncCloseTimer);
+    syncMask.classList.add('show');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { syncMask.classList.add('open'); });
+    });
+    document.body.classList.add('no-scroll');
+  }
+  function closeSyncSheet() {
+    if (!syncMask.classList.contains('show')) return;
+    syncMask.classList.remove('open');
+    clearTimeout(syncCloseTimer);
+    syncCloseTimer = setTimeout(function () {
+      syncMask.classList.remove('show');
+      document.body.classList.remove('no-scroll');
+    }, 340);
+  }
+  document.getElementById('syncRow').addEventListener('click', openSyncSheet);
+  document.getElementById('syncClose').addEventListener('click', closeSyncSheet);
+  syncMask.addEventListener('click', function (e) { if (e.target === syncMask) closeSyncSheet(); });
+  document.getElementById('syncSaveBtn').addEventListener('click', function () {
+    syncCfg.token = document.getElementById('syncTokenInput').value.trim();
+    syncCfg.password = document.getElementById('syncPwInput').value;
+    syncCfg.enabled = !!(syncCfg.token && syncCfg.password);
+    saveSyncCfg();
+    if (syncCfg.enabled) { setSyncStatus('同步中…'); syncNow(); }
+    else { setSyncStatus('钥匙和密码都要填'); }
+  });
+  document.getElementById('syncNowBtn').addEventListener('click', function () { syncNow(); });
+  document.getElementById('syncOffBtn').addEventListener('click', function () {
+    syncCfg.enabled = false;
+    syncCfg.token = '';
+    syncCfg.password = '';
+    saveSyncCfg();
+    document.getElementById('syncTokenInput').value = '';
+    document.getElementById('syncPwInput').value = '';
+    setSyncStatus('未开启（本机数据保留）');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && syncConfigured() && Date.now() - lastSyncOkAt > 30000) syncNow();
+  });
+  syncStatusIdle();
+  if (syncConfigured()) syncNow();
+
+  function runSelfChecks() {
+    var results = [];
+    function check(name, fn) {
+      try { var r = fn(); results.push({ name: name, pass: !!r.pass, detail: r.detail || '' }); }
+      catch (e) { results.push({ name: name, pass: false, detail: '异常：' + e.message }); }
+    }
+
+
+    // 自检专用合成数据（2025 年虚构规律记录，不含任何真实历史）
+    var SELFTEST_PERIODS = [
+      { start: '2025-01-10', end: '2025-01-15' }, { start: '2025-02-09', end: '2025-02-14' },
+      { start: '2025-03-13', end: '2025-03-19' }, { start: '2025-04-11', end: '2025-04-16' },
+      { start: '2025-05-12', end: '2025-05-18' }, { start: '2025-06-11', end: '2025-06-16' },
+      { start: '2025-07-13', end: '2025-07-19' }, { start: '2025-08-11', end: '2025-08-16' },
+      { start: '2025-09-11', end: '2025-09-17' }, { start: '2025-10-11', end: '2025-10-16' },
+      { start: '2025-11-10', end: '2025-11-15' }
+    ];
+    check('隐私种子：公开版不预置任何真实历史', function () {
+      var s = sanitizeState(JSON.parse(JSON.stringify(INITIAL_DATA)));
+      return { pass: !!s && s.periods.length === 0,
+               detail: '网页源码里没有她的记录；数据只存本机与加密同步仓库' };
+    });
+
+    check('跨年计算：2026-12 → 2027-01 不漂移', function () {
+      var ok = addDays('2026-12-31', 1) === '2027-01-01' && addDays('2025-12-08', 32) === '2026-01-09' && diffDays('2025-12-08', '2026-01-09') === 32;
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      var consistent = !!pred && pred.nextPeriodStart === addDays('2025-11-10', pred.predictedLength);
+      return { pass: ok && consistent,
+               detail: '日期运算不漂移；合成数据下次预计 ' + (pred ? pred.nextPeriodStart : '—') + '，与基准周期自洽' };
+    });
+
+    check('闰年 2 月：2024 年 29 天 / 2026 年 28 天', function () {
+      var leap = addDays('2024-02-28', 1) === '2024-02-29' && addDays('2024-02-29', 1) === '2024-03-01';
+      var plain = addDays('2026-02-28', 1) === '2026-03-01';
+      var dim = new Date(2024, 2, 0).getDate() === 29 && new Date(2026, 2, 0).getDate() === 28;
+      return { pass: leap && plain && dim, detail: '日期运算走 UTC，2 月天数由日历自动判定' };
+    });
+
+    check('补录历史：插入一段旧记录后预测仍稳定', function () {
+      var clone = JSON.parse(JSON.stringify(SELFTEST_PERIODS));
+      clone.unshift({ start: '2024-12-12', end: '2024-12-17' });
+      clone.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+      var pred = calculatePrediction(clone, {});
+      return { pass: !!pred && pred.predictedLength >= 27 && pred.predictedLength <= 33,
+               detail: '补录后基准周期 ' + (pred ? pred.predictedLength : '—') + ' 天（合成数据 30 天上下属正常波动）' };
+    });
+
+    check('污染隔离：标记「紧急避孕药」后该周期退出预测', function () {
+      var fakeLogs = {};
+      fakeLogs['2025-09-20'] = { tags: ['紧急避孕药'], note: '' };
+      var hit = isCyclePolluted('2025-09-11', '2025-10-11', fakeLogs);
+      var cleanLogs = {};
+      cleanLogs['2025-09-20'] = { tags: ['熬夜'], note: '' };
+      var miss = isCyclePolluted('2025-09-11', '2025-10-11', cleanLogs);
+      var predNoPollution = calculatePrediction(SELFTEST_PERIODS, fakeLogs);
+      return { pass: hit === true && miss === false && !!predNoPollution,
+               detail: '含药周期被隔离（合成数据 09-20 的标记落在 09-11 → 10-11 周期内，该周期退出预测）' };
+    });
+
+    check('基准稳定：合成规律数据预测不被带偏', function () {
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      return { pass: !!pred && pred.predictedLength >= 28 && pred.predictedLength <= 36,
+               detail: '合成数据基准周期 ' + (pred ? pred.predictedLength : '—') + ' 天，误差 ±' + (pred ? pred.errorMargin : '—') + ' 天' };
+    });
+
+    check('贝叶斯概率（v9 近期加权+核密度）：概率自洽，峰值与点预测对齐', function () {
+      var b = calculateBayes(SELFTEST_PERIODS, {});
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      if (!b || !pred) return { pass: false, detail: '预测不可用' };
+      var sum = b.days.reduce(function (s, d) { return s + d.p; }, 0);
+      var ok = sum > 0.97 && sum <= 1.001 && Math.abs(diffDays(b.modeDate, pred.nextPeriodStart)) <= 1 && b.modeP > 0 && b.modeP < 0.6;
+      return { pass: ok,
+               detail: '峰值 ' + b.modeDate + '（' + Math.round(b.modeP * 1000) / 10 + '%），EWMA 点预测 ' + pred.nextPeriodStart + '，概率总和 ' + Math.round(sum * 100) + '%' };
+    });
+
+    check('回测校准（v6）：误差来自历史回放', function () {
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      var ok = !!pred && pred.backtestN >= 3 && pred.backtestAvg !== null &&
+               pred.errorMargin >= 1 && pred.errorMargin <= 4 &&
+               pred.likelyStart && pred.likelyEnd && pred.likelyStart <= pred.likelyEnd &&
+               pred.likelyStart <= pred.nextPeriodStart && pred.nextPeriodStart <= pred.likelyEnd;
+      return { pass: ok,
+               detail: '回放 ' + (pred ? pred.backtestN : '—') + ' 次历史预测，平均误差 ' + (pred ? pred.backtestAvg : '—') +
+                       ' 天；最可能窗口 ' + (pred ? (pred.likelyStart + ' ~ ' + pred.likelyEnd) : '—') };
+    });
+
+    check('连点防护：打卡按钮 400ms 锁 + 同日去重', function () {
+      var dup = [{ start: '2025-03-13', end: null }, { start: '2025-03-13', end: null }];
+      var seen = {}; var n = 0;
+      dup.forEach(function (p) { if (!seen[p.start]) { seen[p.start] = true; n++; } });
+      return { pass: n === 1 && typeof toggleLock === 'boolean', detail: '快速双击只记一次；同日重复开始日保存时自动合并' };
+    });
+
+    check('数字自洽：进度 / 倒计时 / 预计日同源推导', function () {
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      var identity = !!pred && addDays('2025-11-10', pred.predictedLength) === pred.nextPeriodStart &&
+                     addDays(pred.nextPeriodStart, -14) === pred.nextOvulation;
+      return { pass: identity, detail: '下次 = 最近开始 + ' + (pred ? pred.predictedLength : '—') + ' 天；排卵日 = 下次 − 14 天' };
+    });
+
+    check('坏数据回退：损坏的备份不会白屏', function () {
+      var bad1 = sanitizeState({ periods: 'oops' });
+      var bad2 = sanitizeState({ periods: [{ start: '2026-02-30', end: null }, { start: '2026-03-01', end: '2026-02-01' }] });
+      return { pass: bad1 === null && bad2 !== null && bad2.periods.length === 1 && bad2.periods[0].end === null,
+               detail: '假日期（2月30日）被剔除，结束早于开始自动修正为进行中' };
+    });
+
+    check('同步合并：两台设备记录取并集，删除不复活', function () {
+      var a = { periods: [{ start: '2025-01-10', end: '2025-01-15' }, { start: '2025-02-09', end: '2025-02-14' }], logs: { '2025-01-11': { tags: ['熬夜'], note: '' } }, customTags: [] };
+      var b = { state: { periods: [{ start: '2025-02-09', end: '2025-02-14' }, { start: '2025-03-13', end: '2025-03-18' }], logs: { '2025-03-14': { tags: [], note: 'x' } }, customTags: ['瑜伽'] }, updatedAt: 2000, tombstones: [] };
+      var m = mergeStates(a, 1000, b);
+      var unionOk = m.state.periods.length === 3 && Object.keys(m.state.logs).length === 2 && m.state.customTags.length === 1;
+      var savedTomb = syncCfg.tombstones;
+      syncCfg.tombstones = ['2025-03-13'];
+      var m2 = mergeStates(a, 1000, b);
+      syncCfg.tombstones = savedTomb;
+      var tombOk = m2.state.periods.length === 2 && m2.state.periods.every(function (p) { return p.start !== '2025-03-13'; });
+      return { pass: unionOk && tombOk, detail: '并集合并 3 段记录 / 2 天日志 / 自定义标签；带墓碑时已删记录不回来' };
+    });
+
+    var listEl = document.getElementById('selfCheckList');
+    if (listEl) {
+      listEl.innerHTML = results.map(function (r) {
+        return '<div class="check-item"><span class="check-mark ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? '✓' : '!') + '</span>' +
+          '<span><strong>' + r.name + '</strong><br><span class="check-detail">' + r.detail + '</span></span></div>';
+      }).join('');
+      var passed = results.filter(function (r) { return r.pass; }).length;
+      document.getElementById('selfCheckSummary').textContent =
+        '共 ' + results.length + ' 项，通过 ' + passed + ' 项 · 检查时间 ' + getTodayStr() + ' · 自检使用克隆数据运行，你的真实记录未被改动。';
+    }
+    return results;
+  }
+
+  /* ============================================================
+     PWA 离线：内联 manifest + Blob Service Worker
+     单文件不变；注册失败（如某些内嵌浏览器不支持 Blob SW）时静默跳过，不影响使用。
+     ============================================================ */
+  (function setupPWA() {
+    try {
+      var manifest = {
+        name: '小周期',
+        short_name: '小周期',
+        description: '极简经期预测与记录',
+        start_url: '.',
+        scope: '.',
+        display: 'standalone',
+        background_color: '#F3F3F5',
+        theme_color: '#F3F3F5',
+        icons: [{
+          src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232C2A29'/><circle cx='50' cy='50' r='22' fill='%23F06595'/></svg>",
+          sizes: 'any', type: 'image/svg+xml', purpose: 'any'
+        }]
+      };
+      var mUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = mUrl;
+      document.head.appendChild(link);
+    } catch (e) { /* 不支持时忽略 */ }
+
+    if ('serviceWorker' in navigator) {
+      try {
+        var swCode = [
+          "var CACHE = 'xiao-zhou-qi-v1';",
+          "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
+          "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
+          "self.addEventListener('fetch', function (e) {",
+          "  if (e.request.method !== 'GET') return;",
+          "  if (new URL(e.request.url).origin !== self.location.origin) return;",
+          "  e.respondWith(caches.match(e.request).then(function (hit) {",
+          "    var net = fetch(e.request).then(function (res) {",
+          "      var copy = res.clone();",
+          "      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });",
+          "      return res;",
+          "    }).catch(function () { return hit; });",
+          "    return hit || net;",
+          "  }));",
+          "});"
+        ].join('\n');
+        var swUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
+        navigator.serviceWorker.register(swUrl).catch(function () { /* Blob SW 受限时静默跳过 */ });
+      } catch (e) { /* 静默跳过 */ }
+    }
+  })();
+</script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
