@@ -543,7 +543,21 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
-  </style>
+  
+  /* v18 氛围光晕：环境光背景 + 毛玻璃卡片 */
+  body{background:
+    radial-gradient(420px 340px at 8% -4%, rgba(255,183,158,.55), rgba(255,183,158,0) 70%),
+    radial-gradient(460px 380px at 108% 22%, rgba(247,143,179,.50), rgba(247,143,179,0) 70%),
+    radial-gradient(520px 420px at 20% 88%, rgba(201,167,235,.42), rgba(201,167,235,0) 72%),
+    linear-gradient(180deg,#FFF6F8,#FDF0F5 55%,#F7EEF9);
+    background-attachment:fixed;}
+  .progress-card,.prob-card,.cal-card,.card-section{background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 10px 34px rgba(194,37,92,.08), inset 0 1px 0 rgba(255,255,255,.85);}
+  .bento-card,.tip-strip{background:rgba(255,255,255,.55)!important;box-shadow:0 10px 34px rgba(194,37,92,.08), inset 0 1px 0 rgba(255,255,255,.85);}
+  .end-card{background:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:0 12px 36px rgba(214,51,108,.12), inset 0 1px 0 rgba(255,255,255,.9);}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .progress-card,.prob-card,.cal-card,.card-section,.end-card{background:rgba(255,255,255,.72)!important;}
+  }
+</style>
 </head>
 <body>
 
@@ -2177,7 +2191,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v7';",
+          "var CACHE = 'xiao-zhou-qi-v8';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
