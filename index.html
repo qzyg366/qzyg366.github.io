@@ -565,16 +565,16 @@
   .flow-bg i{position:absolute;border-radius:50%;will-change:transform;}
   .flow-bg .b1{width:480px;height:480px;left:-120px;top:-140px;
     background:radial-gradient(circle,rgba(255,170,140,.68),rgba(255,170,140,0) 68%);
-    animation:flow1 9s ease-in-out infinite alternate;}
+    animation:flow1 5s ease-in-out infinite alternate;}
   .flow-bg .b2{width:520px;height:520px;right:-200px;top:4%;
     background:radial-gradient(circle,rgba(247,120,165,.62),rgba(247,120,165,0) 68%);
-    animation:flow2 11s ease-in-out infinite alternate;}
+    animation:flow2 6.5s ease-in-out infinite alternate;}
   .flow-bg .b3{width:580px;height:580px;left:-100px;bottom:-240px;
     background:radial-gradient(circle,rgba(190,150,240,.56),rgba(190,150,240,0) 70%);
-    animation:flow3 10s ease-in-out infinite alternate;}
-  @keyframes flow1{from{transform:translate3d(-30px,-20px,0) scale(.92);}to{transform:translate3d(140px,110px,0) scale(1.24);}}
-  @keyframes flow2{from{transform:translate3d(40px,90px,0) scale(1.18);}to{transform:translate3d(-130px,-50px,0) scale(.90);}}
-  @keyframes flow3{from{transform:translate3d(-20px,60px,0) scale(.90);}to{transform:translate3d(150px,-110px,0) scale(1.22);}}
+    animation:flow3 6s ease-in-out infinite alternate;}
+  @keyframes flow1{from{transform:translate3d(-40px,-28px,0) scale(.92);}to{transform:translate3d(155px,122px,0) scale(1.24);}}
+  @keyframes flow2{from{transform:translate3d(50px,100px,0) scale(1.18);}to{transform:translate3d(-145px,-60px,0) scale(.90);}}
+  @keyframes flow3{from{transform:translate3d(-30px,70px,0) scale(.90);}to{transform:translate3d(165px,-122px,0) scale(1.22);}}
   @media (prefers-reduced-motion: reduce){.flow-bg i{animation:none!important;}}
 </style>
 </head>
@@ -2211,7 +2211,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v10';",
+          "var CACHE = 'xiao-zhou-qi-v11';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
