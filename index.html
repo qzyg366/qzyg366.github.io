@@ -44,12 +44,10 @@
       --accent-bar: #F6C6D9;
       --bg-top: #FFF6F8;
       --bg-bottom: #F7EEF9;
-      --glow-peach: rgba(255, 170, 140, 0.68);
+      --glow-peach: rgba(255, 170, 140, 0.45);
       --glow-peach-0: rgba(255, 170, 140, 0);
-      --glow-rose: rgba(247, 120, 165, 0.62);
+      --glow-rose: rgba(247, 120, 165, 0.42);
       --glow-rose-0: rgba(247, 120, 165, 0);
-      --glow-violet: rgba(190, 150, 240, 0.56);
-      --glow-violet-0: rgba(190, 150, 240, 0);
       --shadow-accent: rgba(214, 51, 108, 0.28);
       --shadow-accent-soft: rgba(214, 90, 140, 0.10);
       --shadow-accent-faint: rgba(214, 51, 108, 0.18);
@@ -571,17 +569,13 @@
   .flow-bg .b2{width:520px;height:520px;right:-200px;top:4%;
     background:radial-gradient(circle,var(--glow-rose),var(--glow-rose-0) 68%);
     animation:flow2 6.5s ease-in-out infinite alternate;}
-  .flow-bg .b3{width:580px;height:580px;left:-100px;bottom:-240px;
-    background:radial-gradient(circle,var(--glow-violet),var(--glow-violet-0) 70%);
-    animation:flow3 6s ease-in-out infinite alternate;}
   @keyframes flow1{from{transform:translate3d(-40px,-28px,0) scale(.92);}to{transform:translate3d(155px,122px,0) scale(1.24);}}
   @keyframes flow2{from{transform:translate3d(50px,100px,0) scale(1.18);}to{transform:translate3d(-145px,-60px,0) scale(.90);}}
-  @keyframes flow3{from{transform:translate3d(-30px,70px,0) scale(.90);}to{transform:translate3d(165px,-122px,0) scale(1.22);}}
-  @media (prefers-reduced-motion: reduce){.flow-bg i{animation:none!important;}}
+  @media (prefers-reduced-motion: reduce){.flow-bg{display:none;}}
 </style>
 </head>
 <body>
-<div class="flow-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="flow-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
 
   <header>
     <span class="phase-chip" id="phasePill">周期计算中</span>
@@ -2213,7 +2207,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v13';",
+          "var CACHE = 'xiao-zhou-qi-v14';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
