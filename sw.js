@@ -1,5 +1,5 @@
 /* 小周期离线缓存：装到主屏幕后没网也能秒开 */
-var CACHE = 'xzq-v20';
+var CACHE = 'xzq-v21';
 var ASSETS = ['./', './index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
