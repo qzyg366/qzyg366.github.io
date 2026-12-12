@@ -171,7 +171,7 @@
       height: 100%;
       transform-origin: left center;
       animation: progIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-      background: var(--accent);
+      background: linear-gradient(90deg, rgba(205,105,155,.95), rgba(242,140,165,.95) 55%, rgba(255,196,160,.98));
       border-radius: 99px;
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -265,7 +265,18 @@
       -webkit-user-select: none;
     }
     .main-cta:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(214, 51, 108, 0.18); }
-    .main-cta.is-period { background: var(--accent-grad); box-shadow: 0 8px 22px rgba(240, 101, 149, 0.38); }
+    .main-cta.is-period {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.14) 18%, rgba(255,255,255,0) 42%),
+        radial-gradient(70% 90% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+        radial-gradient(120% 160% at 88% -30%, rgba(255,196,160,.75) 0%, rgba(255,178,150,.38) 34%, rgba(255,178,150,0) 68%),
+        radial-gradient(130% 180% at -18% 130%, rgba(196,110,160,.72) 0%, rgba(214,120,160,.42) 42%, rgba(214,120,160,0) 72%),
+        radial-gradient(90% 120% at 55% 45%, rgba(255,170,195,.42) 0%, rgba(255,170,195,0) 70%),
+        linear-gradient(135deg, rgba(232,110,150,.92) 0%, rgba(242,140,165,.90) 48%, rgba(250,175,180,.88) 100%);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 16px 36px rgba(232,110,150,.22), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -18px 30px rgba(196,110,160,.18);
+      text-shadow: 0 2px 14px rgba(160,60,105,.60);
+    }
     .main-cta.busy { opacity: 0.65; pointer-events: none; }
     .main-cta.just-toggled { animation: ctaPulse 0.35s ease; }
     @keyframes ctaPulse { 0% { transform: scale(1); } 40% { transform: scale(0.97); } 100% { transform: scale(1); } }
@@ -373,6 +384,7 @@
     .cal-day.today { font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--text); }
     .cal-day.period { background: var(--accent); color: var(--white); font-weight: 600; }
     .cal-day.pred-period { border: 1.5px dashed var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+    .cal-day.pred-uncertain { border: 1px dashed var(--accent-bar); color: var(--sub); }
     .cal-day.fertile { background: var(--fertile); color: var(--ovulation); }
     .cal-day .dots { display: flex; gap: 3px; position: absolute; bottom: 4px; }
     .dot-ov { width: 4px; height: 4px; border-radius: 50%; background: var(--ovulation); display: inline-block; }
@@ -678,6 +690,7 @@
       <div class="legend">
         <span><i class="lg-box" style="background:var(--accent);"></i>已记录经期</span>
         <span><i class="lg-box" style="border:1.5px dashed var(--accent);background:var(--accent-soft);"></i>预测经期</span>
+        <span><i class="lg-box" style="border:1px dashed var(--accent-bar);"></i>预测不确定范围</span>
         <span><i class="lg-box" style="background:var(--fertile);"></i>易孕期</span>
         <span><i class="dot-ov"></i>排卵日</span>
         <span><i class="dot-note"></i>有记录</span>
@@ -992,7 +1005,7 @@
 
     var valid = allCycles.filter(function (c) { return !c.polluted && !c.isOutlier; });
     var predictedLength = 30;
-    var errorMargin = 2;
+    var errorMargin = 4; /* 无有效周期时最不确定, 不假精确 */
     var backtestAvg = null, backtestN = 0, likelyStart = null, likelyEnd = null;
 
     if (valid.length > 0) {
@@ -1005,15 +1018,20 @@
 
       var recent = valid.slice(-6);
       var alpha = 0.4;
-      function ewmaOf(list) {
+      function ewmaRawOf(list) {
         var wS = 0, wT = 0;
         list.forEach(function (len, idx) {
           var w = Math.pow(1 - alpha, list.length - 1 - idx);
           wS += len * w; wT += w;
         });
-        return Math.round(wS / wT);
+        return wS / wT;
       }
-      predictedLength = ewmaOf(recent.map(function (c) { return c.length; }));
+      function ewmaOf(list) { return Math.round(ewmaRawOf(list)); }
+      /* 冷启动收缩: 有效周期不足 6 个时向人群先验 29.5 天靠拢 (与贝叶斯层同一先验),
+         数据越多权重越低, 满 6 个完全听她自己的, 成熟用户预测一字不变 */
+      var PRIOR_WEIGHTS = [0, 0.30, 0.25, 0.15, 0.08, 0.04];
+      var priorW = valid.length < PRIOR_WEIGHTS.length ? PRIOR_WEIGHTS[valid.length] : 0;
+      predictedLength = Math.round(ewmaRawOf(recent.map(function (c) { return c.length; })) * (1 - priorW) + 29.5 * priorW);
 
       /* v6 回测校准：站在每个历史周期的起点，用当时能看到的数据预测它，
          再和真实长度对比——误差标多少，由她自己的历史说了算，不拍脑袋 */
@@ -1032,6 +1050,11 @@
         var variance = recent.reduce(function (s, c) { return s + Math.pow(c.length - predictedLength, 2); }, 0) / recent.length;
         errorMargin = Math.max(1, Math.min(3, Math.round(Math.sqrt(variance))));
       }
+
+      /* 冷启动误差下限: 数据少时不许标小误差假精确 */
+      if (valid.length <= 1) errorMargin = Math.max(errorMargin, 4);
+      else if (valid.length === 2) errorMargin = Math.max(errorMargin, 3);
+      else if (valid.length < 6) errorMargin = Math.max(errorMargin, 2);
 
       /* v6 最可能窗口：她最近周期实际长度的分布范围，比 ± 误差更贴她的真实节奏 */
       if (recent.length >= 4) {
@@ -1067,7 +1090,13 @@
       var fertStart = addDays(ovDay, -5);
       var fertEnd = addDays(ovDay, 1);
 
-      futurePeriods.push({ start: nextStart, end: nextEnd });
+      /* 远期误差随滚动次数累积: 第 m 次误差 = 当前误差 x sqrt(m+1), 越远越不确定 */
+      var margin = Math.round(errorMargin * Math.sqrt(m + 1));
+      futurePeriods.push({
+        start: nextStart, end: nextEnd, margin: margin,
+        uncertainStart: addDays(nextStart, -margin),
+        uncertainEnd: addDays(nextEnd, margin)
+      });
       futureOvulations.push(ovDay);
       futureFertile.push({ start: fertStart, end: fertEnd });
       cursorStart = nextStart;
@@ -1083,6 +1112,7 @@
       futureFertile: futureFertile,
       futureOvulations: futureOvulations,
       recentValidLengths: valid.slice(-6).map(function (c) { return c.length; }),
+      validCycleCount: valid.length,
       backtestAvg: backtestAvg,
       backtestN: backtestN,
       likelyStart: likelyStart,
@@ -1363,7 +1393,7 @@
       if (btEl) {
         btEl.textContent = (pred.backtestN >= 3)
           ? ('历史回测 ' + pred.backtestN + ' 次 · 平均误差 ' + pred.backtestAvg + ' 天')
-          : '';
+          : ('数据积累中 · 已记录 ' + pred.validCycleCount + ' 个周期，预测会越来越准');
       }
 
       /* v8 贝叶斯概率带 */
@@ -1503,8 +1533,10 @@
         } else if (pred) {
           var isPred = pred.futurePeriods.some(function (fp) { return dateStr >= fp.start && dateStr <= fp.end; });
           var isFert = pred.futureFertile.some(function (ff) { return dateStr >= ff.start && dateStr <= ff.end; });
+          var isUncertain = pred.futurePeriods.some(function (fp) { return dateStr >= fp.uncertainStart && dateStr <= fp.uncertainEnd; });
           if (isPred) cell.classList.add('pred-period');
           else if (isFert) cell.classList.add('fertile');
+          else if (isUncertain) cell.classList.add('pred-uncertain');
         }
 
         var dots = document.createElement('div');
@@ -1532,6 +1564,7 @@
           ariaParts.push(pRec ? ('经期第 ' + (diffDays(pRec.start, dateStr) + 1) + ' 天') : '经期');
         } else if (cell.classList.contains('pred-period')) ariaParts.push('预测经期');
         else if (cell.classList.contains('fertile')) ariaParts.push('易孕期');
+        else if (cell.classList.contains('pred-uncertain')) ariaParts.push('预测不确定范围');
         if (pred && pred.futureOvulations.indexOf(dateStr) !== -1) ariaParts.push('预计排卵日');
         if (log && ((log.tags && log.tags.length > 0) || log.note)) ariaParts.push('有记录');
         cell.setAttribute('aria-label', ariaParts.join('，'));
@@ -2113,6 +2146,24 @@
                detail: '合成数据基准周期 ' + (pred ? pred.predictedLength : '—') + ' 天，误差 ±' + (pred ? pred.errorMargin : '—') + ' 天' };
     });
 
+    check('冷启动收缩：数据少时向先验靠拢，误差不假精确', function () {
+      var oneLong = calculatePrediction([{ start: '2025-01-01', end: '2025-01-06' }, { start: '2025-02-07', end: '2025-02-12' }], {});
+      var oneShort = calculatePrediction([{ start: '2025-01-01', end: '2025-01-06' }, { start: '2025-01-25', end: '2025-01-30' }], {});
+      var ok = !!oneLong && oneLong.predictedLength === 35 && oneLong.errorMargin >= 4
+        && !!oneShort && oneShort.predictedLength === 26 && oneShort.errorMargin >= 4;
+      return { pass: ok, detail: '只记 1 次 37 天预测 ' + (oneLong ? oneLong.predictedLength : '—') + ' 天、24 天预测 ' + (oneShort ? oneShort.predictedLength : '—') + ' 天，误差下限 ±4' };
+    });
+
+    check('远期误差带：越往后误差越大，不确定范围随之变宽', function () {
+      var pred = calculatePrediction(SELFTEST_PERIODS, {});
+      var margins = pred ? pred.futurePeriods.map(function (fp) { return fp.margin; }) : [];
+      var widening = margins.length === 6 && margins.every(function (v, i) { return i === 0 || v >= margins[i - 1]; }) && margins[5] > margins[0];
+      var spanOk = !!pred && pred.futurePeriods.every(function (fp) {
+        return fp.uncertainStart < fp.start && fp.uncertainEnd > fp.end;
+      });
+      return { pass: widening && spanOk, detail: '未来 6 次误差依次 ±' + margins.join('/±') + ' 天' };
+    });
+
     check('贝叶斯概率（v9 近期加权+核密度）：概率自洽，峰值与点预测对齐', function () {
       var b = calculateBayes(SELFTEST_PERIODS, {});
       var pred = calculatePrediction(SELFTEST_PERIODS, {});
@@ -2211,7 +2262,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v20';",
+          "var CACHE = 'xiao-zhou-qi-v21';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
