@@ -266,16 +266,15 @@
     }
     .main-cta:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(214, 51, 108, 0.18); }
     .main-cta.is-period {
+      /* A 深一档晕染: 同色系但明度压低一档, 与淡晕染排卵卡拉开层级, 主操作最重 */
       background:
-        linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.14) 18%, rgba(255,255,255,0) 42%),
-        radial-gradient(70% 90% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
-        radial-gradient(120% 160% at 88% -30%, rgba(255,196,160,.75) 0%, rgba(255,178,150,.38) 34%, rgba(255,178,150,0) 68%),
-        radial-gradient(130% 180% at -18% 130%, rgba(196,110,160,.72) 0%, rgba(214,120,160,.42) 42%, rgba(214,120,160,0) 72%),
-        radial-gradient(90% 120% at 55% 45%, rgba(255,170,195,.42) 0%, rgba(255,170,195,0) 70%),
-        linear-gradient(135deg, rgba(232,110,150,.92) 0%, rgba(242,140,165,.90) 48%, rgba(250,175,180,.88) 100%);
-      border: 1px solid rgba(255,255,255,.55);
-      box-shadow: 0 16px 36px rgba(232,110,150,.22), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -18px 30px rgba(196,110,160,.18);
-      text-shadow: 0 2px 14px rgba(160,60,105,.60);
+        linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.08) 20%, rgba(255,255,255,0) 45%),
+        radial-gradient(110% 150% at 90% -40%, rgba(255,170,140,.50) 0%, rgba(255,170,140,0) 60%),
+        radial-gradient(120% 170% at -15% 135%, rgba(150,60,120,.65) 0%, rgba(150,60,120,0) 70%),
+        linear-gradient(135deg, #C2255C 0%, #D6336C 45%, #E86A92 100%);
+      border: 1px solid rgba(255,255,255,.40);
+      box-shadow: 0 14px 32px rgba(194,37,92,.35), inset 0 1px 0 rgba(255,255,255,.50), inset 0 -14px 24px rgba(126,36,73,.22);
+      text-shadow: 0 2px 12px rgba(120,20,60,.55);
     }
     .main-cta.busy { opacity: 0.65; pointer-events: none; }
     .main-cta.just-toggled { animation: ctaPulse 0.35s ease; }
@@ -2262,7 +2261,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v21';",
+          "var CACHE = 'xiao-zhou-qi-v22';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
