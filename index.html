@@ -519,6 +519,55 @@
     }
 
     /* v8 贝叶斯概率带 */
+
+    /* 结束抽屉（Vaul 式底部上滑，原生复刻不引库） */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(66,34,50,.32);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity .35s ease;
+    }
+    .sheet-backdrop.show { opacity: 1; pointer-events: auto; }
+    .end-sheet {
+      position: fixed; left: 50%; bottom: 0; z-index: 61;
+      width: min(100%, 520px);
+      transform: translate(-50%, 105%);
+      transition: transform .5s cubic-bezier(.32,.72,0,1);
+      background: rgba(255,250,252,.92);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,.65); border-bottom: none;
+      border-radius: 32px 32px 0 0;
+      box-shadow: 0 -18px 50px rgba(194,37,92,.18);
+      padding: 12px 24px calc(22px + var(--safe-bottom));
+      text-align: center; touch-action: none;
+    }
+    .end-sheet.show { transform: translate(-50%, 0); }
+    .sheet-grab { width: 42px; height: 5px; border-radius: 99px; background: rgba(160,120,140,.35); margin: 2px auto 18px; }
+    .sheet-title { font-size: 20px; font-weight: 800; color: var(--text); }
+    .sheet-days { font-size: 68px; font-weight: 900; line-height: 1.1; color: var(--accent-text); margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .sheet-range { font-size: 14px; color: var(--sub); margin-top: 4px; }
+    .sheet-next {
+      margin-top: 18px; padding: 14px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(242,140,165,.20), rgba(255,196,160,.24));
+      border: 1px solid rgba(255,255,255,.6);
+      font-size: 15px; font-weight: 700; color: var(--accent-text);
+    }
+    .sheet-next small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--sub); }
+    .sheet-ok {
+      width: 100%; min-height: 52px; margin-top: 18px; border: none; border-radius: 18px;
+      background: linear-gradient(135deg, #D6336C, #E86A92); color: #fff;
+      font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(214,51,108,.30); touch-action: manipulation;
+    }
+    .sheet-ok:active { transform: scale(.98); }
+    .sheet-undo {
+      margin-top: 10px; background: none; border: none; font-family: inherit;
+      font-size: 13px; color: var(--sub); padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .end-sheet, .sheet-backdrop { transition: none; }
+    }
+
     .prob-card {
       border-radius: 20px; padding: 16px; margin-bottom: 12px;
       background: var(--card);
@@ -771,6 +820,18 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="end-sheet" id="endSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-grab"></div>
+    <div class="sheet-title" id="sheetTitle">这次经期结束啦</div>
+    <div class="sheet-days" id="sheetDays">6 天</div>
+    <div class="sheet-range" id="sheetRange"></div>
+    <div class="sheet-next" id="sheetNext"></div>
+    <button class="sheet-ok" id="sheetOk">知道了</button>
+    <button class="sheet-undo" id="sheetUndo">记错了，撤销这次记录</button>
+  </div>
+
 
 <script>
   'use strict';
@@ -1455,6 +1516,65 @@
     return out;
   }
 
+
+  /* 结束抽屉：Vaul 式底部上滑，下拉/点背景/知道了关闭，内含撤销 */
+  var sheetSnap = null;
+  function closeEndSheet() {
+    var sheet = document.getElementById('endSheet');
+    var bd = document.getElementById('sheetBackdrop');
+    sheet.classList.remove('show'); bd.classList.remove('show');
+    sheet.style.transform = '';
+    setTimeout(function () { sheet.hidden = true; }, 520);
+  }
+  function showEndSheet(period, snap) {
+    sheetSnap = snap;
+    var days = diffDays(period.start, period.end) + 1;
+    document.getElementById('sheetDays').textContent = days + ' 天';
+    document.getElementById('sheetRange').textContent = fmtMD(period.start) + ' 来 · ' + fmtMD(period.end) + ' 走';
+    var pred = calculatePrediction();
+    var nextEl = document.getElementById('sheetNext');
+    if (pred) {
+      var left = diffDays(getTodayStr(), pred.nextPeriodStart);
+      nextEl.innerHTML = '下次预计 ' + fmtMD(pred.nextPeriodStart) + ' ' + weekdayOf(pred.nextPeriodStart) +
+        '<small>还有 ' + left + ' 天 · 误差 ±' + pred.errorMargin + ' 天</small>';
+      nextEl.style.display = '';
+    } else { nextEl.style.display = 'none'; }
+    var sheet = document.getElementById('endSheet');
+    var bd = document.getElementById('sheetBackdrop');
+    sheet.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { sheet.classList.add('show'); bd.classList.add('show'); });
+    });
+  }
+  document.getElementById('sheetOk').addEventListener('click', closeEndSheet);
+  document.getElementById('sheetBackdrop').addEventListener('click', closeEndSheet);
+  document.getElementById('sheetUndo').addEventListener('click', function () {
+    if (sheetSnap) {
+      state.periods = JSON.parse(sheetSnap);
+      saveState(); renderAll();
+      showToast('已撤销，恢复原样');
+    }
+    closeEndSheet();
+  });
+  /* 下拉关闭 */
+  (function () {
+    var sheet = document.getElementById('endSheet');
+    var startY = null, dy = 0;
+    sheet.addEventListener('pointerdown', function (e) { startY = e.clientY; dy = 0; sheet.style.transition = 'none'; });
+    sheet.addEventListener('pointermove', function (e) {
+      if (startY === null) return;
+      dy = Math.max(0, e.clientY - startY);
+      sheet.style.transform = 'translate(-50%, ' + dy + 'px)';
+    });
+    function endDrag() {
+      if (startY === null) return;
+      startY = null; sheet.style.transition = '';
+      if (dy > 90) closeEndSheet(); else sheet.style.transform = '';
+    }
+    sheet.addEventListener('pointerup', endDrag);
+    sheet.addEventListener('pointercancel', endDrag);
+  })();
+
   /* 主打卡：防连点锁 + 状态校验，快速双击/三击只生效一次 */
   function togglePeriodToday() {
     if (toggleLock) return;
@@ -1470,8 +1590,10 @@
     var snap = snapshotPeriods();
     var actionMsg = '';
     var ongoing = state.periods.find(function (p) { return !p.end && p.start <= today; });
+    var endedPeriod = null;
     if (ongoing) {
-      ongoing.end = today; // 哪怕是开始当天点“走了”，也是合法的 1 天记录
+      ongoing.end = today;
+      endedPeriod = { start: ongoing.start, end: ongoing.end }; // 哪怕是开始当天点“走了”，也是合法的 1 天记录
       actionMsg = '已记为「大姨妈走了」';
     } else {
       // 已有未来开始且未结束的记录（提前补录/时区差）→ 把它的开始日提前到今天合并，避免两段重叠
@@ -1495,7 +1617,8 @@
     void btn.offsetWidth; // 重启动画
     btn.classList.add('just-toggled');
     renderAll();
-    if (actionMsg) undoToast(actionMsg, snap); // 误触可撤销
+    if (endedPeriod) showEndSheet(endedPeriod, snap); // 结束抽屉内含撤销
+    else if (actionMsg) undoToast(actionMsg, snap); // 误触可撤销
   }
 
   /* ---------- 日历 ---------- */
@@ -2272,7 +2395,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v25';",
+          "var CACHE = 'xiao-zhou-qi-v26';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
