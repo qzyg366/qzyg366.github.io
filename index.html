@@ -1308,7 +1308,12 @@
         document.getElementById('progRatio').textContent = cycleDay + ' / ' + pred.predictedLength + ' 天';
         document.getElementById('progFill').style.width = Math.min(100, Math.round((cycleDay / pred.predictedLength) * 100)) + '%';
 
-        if (inRecorded) {
+        if (inRecorded && today >= inRecorded.end && daysLeft > 0) {
+          /* 结束已记录：立即切下次模式，不等明天 */
+          pill.textContent = '本次已结束';
+          main.innerHTML = '距下次经期<br>还有 <span class="nowrap">' + daysLeft + ' 天</span>';
+          sub.textContent = '预计 ' + fmtMD(pred.nextPeriodStart) + ' ' + weekdayOf(pred.nextPeriodStart) + '到来 · 误差 ±' + pred.errorMargin + ' 天';
+        } else if (inRecorded) {
           pill.textContent = '经期记录内';
           main.textContent = '经期第 ' + (diffDays(inRecorded.start, today) + 1) + ' 天';
           sub.textContent = '距离下次预测还有 ' + daysLeft + ' 天';
@@ -1364,6 +1369,11 @@
           remain > 0 ? ('还有约 ' + remain + ' 天结束 · 开始于 ' + fmtMD(ongoing.start))
             : (remain === 0 ? '预计今天结束 · 走了记得点下方「大姨妈走了」'
               : '已超过预计 ' + Math.abs(remain) + ' 天 · 还没走也正常，走了记得点下方按钮'));
+      } else if (inRecorded && today >= inRecorded.end && pred) {
+        var nEnd2 = addDays(pred.nextPeriodStart, avgD - 1);
+        show('下次经期预计',
+          fmtMD(pred.nextPeriodStart) + ' 来<span class="end-card-date2">预计 ' + fmtMD(nEnd2) + ' 走</span>',
+          '本次 ' + fmtMD(inRecorded.start) + ' 来 · ' + fmtMD(inRecorded.end) + ' 走 · 已记录');
       } else if (inRecorded) {
         show('本次结束日 · 已记录',
           fmtMD(inRecorded.end) + '<span class="wk">' + weekdayOf(inRecorded.end) + '</span>',
@@ -2262,7 +2272,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v24';",
+          "var CACHE = 'xiao-zhou-qi-v25';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
