@@ -1359,7 +1359,7 @@
       if (ongoing) {
         var endD = addDays(ongoing.start, avgD - 1);
         var remain = diffDays(today, endD);
-        show('预计结束 · 本次经期',
+        show('预计结束',
           fmtMD(endD) + '<span class="wk">' + weekdayOf(endD) + '</span>',
           remain > 0 ? ('还有约 ' + remain + ' 天结束 · 开始于 ' + fmtMD(ongoing.start))
             : (remain === 0 ? '预计今天结束 · 走了记得点下方「大姨妈走了」'
@@ -2262,7 +2262,7 @@
     if ('serviceWorker' in navigator) {
       try {
         var swCode = [
-          "var CACHE = 'xiao-zhou-qi-v23';",
+          "var CACHE = 'xiao-zhou-qi-v24';",
           "self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); })); });",
           "self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', function (e) {",
