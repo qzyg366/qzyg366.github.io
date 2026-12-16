@@ -54,8 +54,8 @@ function render(){
     g.appendChild(cell);
   }
   // 原型只开放 2026-11 至 2027-01
-  canPrev=!(view.y===2026&&view.m===11);
-  canNext=!(view.y===2027&&view.m===1);
+  canPrev=true;
+  canNext=true;
 }
 function goMonth(dir){g.style.transition='opacity .11s,transform .22s cubic-bezier(.22,1,.36,1)';g.style.opacity=0;g.style.transform='translateX('+(dir*-14)+'px)';setTimeout(()=>{view.m+=dir;if(view.m<1){view.m=12;view.y--}if(view.m>12){view.m=1;view.y++}render();g.style.transform='translateX('+(dir*14)+'px)';requestAnimationFrame(()=>{g.style.opacity=1;g.style.transform='translateX(0)'})},110)}
 render();
